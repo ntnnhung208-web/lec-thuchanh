@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head>
+<title>Ôn tập 2 · 8 nguyên âm đôi & Nối âm – 21 Ngày Chinh Phục Phát Âm</title>
+<style>
+/* Layout: one centered column like the class slides — white page, purple-framed rounded panels, lavender/peach chips */
+:root{--bg:#FFFFFF;--panel:#FFFFFF;--line:#5D0390;--lav:#F3ECFA;--peach:#FFF6EE;--ink:#1E1430;--pu:#5D0390;--or:#E8782C;--mu:#6B6380;--soft:#9A8CB5;--bl:#0066CC;--rd:#E0262B;--ok:#1E9E5A;--okbg:#E8F6EE;--nobg:#FDECEC;
+ --serif:"Times New Roman",Times,"Liberation Serif",serif;--sans:Arial,"Helvetica Neue",Helvetica,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#140D1F;--panel:#1B1229;--line:#8E5CC4;--lav:#271A3B;--peach:#2E2018;--ink:#F2ECFA;--pu:#C9A6F2;--or:#F0954F;--mu:#A99BC2;--soft:#8C7FA6;--bl:#7DB6FF;--rd:#FF7A7E;--ok:#5BD08E;--okbg:#183526;--nobg:#3A1A1E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140D1F;--panel:#1B1229;--line:#8E5CC4;--lav:#271A3B;--peach:#2E2018;--ink:#F2ECFA;--pu:#C9A6F2;--or:#F0954F;--mu:#A99BC2;--soft:#8C7FA6;--bl:#7DB6FF;--rd:#FF7A7E;--ok:#5BD08E;--okbg:#183526;--nobg:#3A1A1E;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:44px;width:auto}
+.brand b{font:700 13px/1.3 var(--sans);color:var(--mu);letter-spacing:.06em}
+.seg{display:inline-flex;background:var(--lav);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--pu);font:700 14px/1 var(--sans);padding:9px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--pu);color:#fff}
+.lessons{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.lessons button{flex:1 0 auto;border:0;background:var(--lav);color:var(--pu);font:700 14px/1 var(--sans);padding:13px 16px;border-radius:14px;cursor:pointer;white-space:nowrap}
+.lessons button.on{background:var(--pu);color:#fff}
+#TB{display:flex;width:100%;max-width:620px;background:var(--peach);padding:5px;gap:5px;border-radius:16px}
+#TB button{flex:1;padding:14px 10px;border-radius:12px;font-size:16px;color:var(--or)}
+#TB button[aria-selected="true"]{background:var(--or);color:#fff}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.head{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.tag{display:inline-block;background:var(--lav);color:var(--pu);font:700 13px/1 var(--sans);letter-spacing:.08em;padding:9px 16px;border-radius:999px}
+h1{color:var(--pu);font-size:clamp(32px,5.5vw,52px);margin:0;text-wrap:balance;line-height:1.1}
+.rule{width:64px;height:5px;background:var(--or);border-radius:3px}
+.banner{display:flex;align-items:center;gap:10px;background:var(--lav);border-radius:999px;padding:12px 18px;color:var(--pu);font:700 15px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.banner::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--or);flex:none}
+.banner .ipa{text-transform:none;font-family:var(--serif);letter-spacing:0;font-size:18px}
+.play{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer}
+.play svg{width:14px;height:14px}
+.play.sm{width:28px;height:28px}.play.sm svg{width:11px;height:11px}
+/* review: vowel pairs */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:1.5px solid var(--lav);border-radius:20px;padding:10px}
+.snd{border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.snd.short{background:var(--lav)}.snd.long{background:var(--peach)}
+.snd .lab{font:700 12px/1 var(--sans);letter-spacing:.08em;color:var(--pu)}.snd.long .lab{color:var(--or)}
+.snd .sym{font-size:52px;font-weight:700;color:var(--pu);line-height:1}
+.snd .hear{display:flex;align-items:center;gap:8px;font:700 13px var(--sans);color:var(--pu);background:var(--bg);border:0;border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer}
+.snd img{width:118px;height:118px;border-radius:50%}
+.snd .cap{font-size:15px;color:var(--mu);text-align:center;line-height:1.35}
+.snd .words{display:flex;flex-direction:column;gap:6px;width:100%}
+.word{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:5px 8px;font-size:20px;font-weight:700;color:var(--bl)}
+.word .m{margin-left:auto;font:13px var(--sans);color:var(--soft);font-weight:400}
+.word .s{color:var(--rd)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{border-radius:18px;padding:16px;background:var(--lav);display:flex;flex-direction:column;gap:10px}
+.rcard:nth-child(even){background:var(--peach)}
+.rcard h3{margin:0;font-size:19px;color:var(--pu);line-height:1.3}
+.rcard .ex{font:13px var(--sans);color:var(--or);font-weight:700}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:12px;align-items:center;background:var(--lav);border-radius:14px;padding:12px 16px}
+.step:nth-child(even){background:var(--peach)}
+.step b{color:var(--bl);font-size:20px}.step span{color:var(--ink);font-size:17px}
+/* listen */
+.center{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+#pb{width:120px;height:120px;border-radius:50%;border:0;background:var(--or);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(232,120,44,.3)}
+#pb svg{width:50px;height:50px}
+.seek{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;font:600 14px var(--sans);color:var(--mu)}
+.seek span{min-width:38px;font-variant-numeric:tabular-nums}
+#sk{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:linear-gradient(var(--pu),var(--pu)) 0/var(--v,0%) 100% no-repeat,var(--lav);cursor:pointer}
+#sk::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--pu);border:3px solid var(--bg)}
+#sk::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--pu);border:3px solid var(--bg)}
+.speed{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.speed button{border:1.5px solid var(--lav);background:transparent;color:var(--pu);font:700 14px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer;min-width:52px}
+.speed button.on{background:var(--pu);border-color:var(--pu);color:#fff}
+.lines{font-weight:700;font-size:clamp(21px,3.6vw,32px);line-height:1.55;color:var(--bl);width:100%}
+.lines b{color:var(--rd)}.lines i{font-style:normal;color:var(--or);padding:0 2px}
+.lines .who{font:700 .55em var(--sans);color:var(--mu);margin-right:8px;vertical-align:middle}
+.lines div{padding:2px 8px;border-radius:10px;transition:background .2s}
+.lines div.on{background:var(--lav)}
+.note{font:14px var(--sans);color:var(--mu)}
+/* quiz */
+.parts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.part{border:1.5px solid var(--lav);background:transparent;border-radius:16px;padding:12px 18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:150px}
+.part b{color:var(--pu);font-size:20px}.part span{font:12px var(--sans);color:var(--mu)}
+.part.on{background:var(--lav);border-color:var(--pu)}
+.prog{display:flex;align-items:center;gap:12px;font:700 14px var(--sans);color:var(--mu)}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:var(--lav);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--or);width:0}
+.q{display:flex;flex-direction:column;gap:16px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font:700 11px/1 var(--sans);letter-spacing:.06em;padding:6px 10px;border-radius:999px;background:var(--lav);color:var(--pu);text-transform:uppercase}
+.pill.ext{background:var(--peach);color:var(--or)}
+.qtext{font-size:clamp(22px,3.4vw,28px);font-weight:700;color:var(--ink);line-height:1.35;margin:0}
+.qtext .t{color:var(--bl)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.opt{border:2px solid var(--lav);background:var(--bg);border-radius:16px;padding:14px;font-size:24px;font-weight:700;color:var(--bl);cursor:pointer;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--pu)}
+.opt.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.bad{border-color:var(--rd);background:var(--nobg);color:var(--rd)}
+.syl{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.syl .opt{min-width:90px;font-size:30px}
+.dict{display:flex;gap:10px;flex-wrap:wrap}
+.dict input{flex:1;min-width:0;border:2px solid var(--lav);border-radius:14px;padding:14px;font:700 22px var(--serif);color:var(--ink);background:var(--bg)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font:700 15px var(--sans);cursor:pointer;background:var(--pu);color:#fff}
+.btn.alt{background:var(--lav);color:var(--pu)}
+.fb{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:18px;line-height:1.45}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.fb b.h{font:700 15px var(--sans)}.fb.good b.h{color:var(--ok)}.fb.bad b.h{color:var(--rd)}
+.fb .wrong{color:var(--rd);text-decoration:line-through}
+.fb .right{color:var(--ok);font-weight:700}
+.rowbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.score{font-size:64px;font-weight:700;color:var(--pu);line-height:1}
+.review{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.review div{background:var(--nobg);border-radius:12px;padding:10px 14px;font-size:16px}
+.q .play{width:56px;height:56px}.q .play svg{width:22px;height:22px}
+.soon{text-align:center;color:var(--mu);font:15px var(--sans);padding:20px}
+@media (max-width:420px){.pair{grid-template-columns:1fr}.step{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.snd video.vid{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+.pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))!important}
+.step.lock{opacity:.55}.step.lock b{color:var(--mu)}.step.lock span{color:var(--mu);font-style:italic;display:flex;align-items:center;gap:6px}
+.next{margin:4px 0 18px;padding:12px 16px;border-radius:14px;background:var(--peach);color:var(--pu);font:700 16px/1.4 var(--sans);text-align:center}
+.step b small{display:block;font:600 14px/1.3 var(--sans);color:var(--mu)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+</style>
+<style>
+.tipbox{background:var(--peach);border-radius:14px;padding:12px 16px;font:14px/1.45 var(--sans);color:var(--or);font-weight:700}
+.lk{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:7px 10px;font-size:20px;font-weight:700;color:var(--bl);flex-wrap:wrap}
+.lk .say{font:600 15px var(--sans);color:var(--or)}.lk .m{margin-left:auto;font:13px var(--sans);color:var(--soft)}
+.lk .s{color:var(--rd)}.lk i{color:var(--or);font-style:normal}
+.course{font:700 12px/1.3 var(--sans);letter-spacing:.08em;color:var(--or)}
+.back{font:700 14px var(--sans);color:var(--pu);text-decoration:none}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="../img/lec.png" alt="LEC"><span><span class="course">21 NGÀY CHINH PHỤC PHÁT ÂM</span><br><a class="back" href="../">‹ Tất cả bài ôn tập</a></span></div>
+    <div class="seg" role="group" aria-label="Chọn giọng đọc"><button id="vf" aria-pressed="true">Giọng nữ</button><button id="vm" aria-pressed="false">Giọng nam</button></div>
+  </div>
+  <div class="panel">
+    <div class="head"><span class="tag">ÔN TẬP 2 · NGÀY 8 – 11</span><h1>8 nguyên âm đôi & Nối âm</h1><div class="rule"></div>
+      <div class="seg" role="tablist" id="TB"><button role="tab" data-t="on">Ôn bài</button><button role="tab" data-t="bt">Bài tập</button></div>
+    </div>
+    <div id="V"></div>
+  </div>
+</div>
+<template id="REV"><div class="banner">8 nguyên âm đôi</div><p class="note">Bắt đầu ở âm thứ nhất rồi lướt nhanh sang âm thứ hai. Bấm loa để nghe từng từ.</p><div class="pairs"><div class="pair"><div class="snd short"><span class="lab">KẾT THÚC Ở /ɪ/</span><span class="sym">/eɪ/</span><img src="../img/s_65_26a.png" alt="Khẩu hình âm /eɪ/"><div class="cap">Bắt đầu /e/<br>Lướt sang /ɪ/</div><div class="words"><div class="word"><button class="play sm" data-say="w-day" aria-label="Nghe">▶</button>day<span class="m">ngày</span></div><div class="word"><button class="play sm" data-say="w-name" aria-label="Nghe">▶</button>name<span class="m">tên</span></div><div class="word"><button class="play sm" data-say="w-cake" aria-label="Nghe">▶</button>cake<span class="m">bánh ngọt</span></div></div></div><div class="snd long"><span class="lab">KẾT THÚC Ở /ɪ/</span><span class="sym">/aɪ/</span><img src="../img/s_61_26a.png" alt="Khẩu hình âm /aɪ/"><div class="cap">Mở to miệng /a/<br>Lướt sang /ɪ/</div><div class="words"><div class="word"><button class="play sm" data-say="w-my" aria-label="Nghe">▶</button>my<span class="m">của tôi</span></div><div class="word"><button class="play sm" data-say="w-time" aria-label="Nghe">▶</button>time<span class="m">thời gian</span></div><div class="word"><button class="play sm" data-say="w-nine" aria-label="Nghe">▶</button>nine<span class="m">số 9</span></div></div></div></div><div class="pair"><div class="snd short"><span class="lab">KẾT THÚC Ở /ɪ/</span><span class="sym">/ɔɪ/</span><img src="../img/s_254_26a.png" alt="Khẩu hình âm /ɔɪ/"><div class="cap">Môi tròn /ɔː/<br>Lướt sang /ɪ/</div><div class="words"><div class="word"><button class="play sm" data-say="w-boy" aria-label="Nghe">▶</button>boy<span class="m">con trai</span></div><div class="word"><button class="play sm" data-say="w-toy" aria-label="Nghe">▶</button>toy<span class="m">đồ chơi</span></div><div class="word"><button class="play sm" data-say="w-oil" aria-label="Nghe">▶</button>oil<span class="m">dầu</span></div></div></div><div class="snd long"><span class="lab">KẾT THÚC Ở /ʊ/</span><span class="sym">/aʊ/</span><img src="../img/s_61_28a.png" alt="Khẩu hình âm /aʊ/"><div class="cap">Mở to miệng /a/<br>Chu môi sang /ʊ/</div><div class="words"><div class="word"><button class="play sm" data-say="w-now" aria-label="Nghe">▶</button>now<span class="m">bây giờ</span></div><div class="word"><button class="play sm" data-say="w-house" aria-label="Nghe">▶</button>house<span class="m">ngôi nhà</span></div><div class="word"><button class="play sm" data-say="w-cow" aria-label="Nghe">▶</button>cow<span class="m">con bò</span></div></div></div></div><div class="pair"><div class="snd short"><span class="lab">KẾT THÚC Ở /ʊ/</span><span class="sym">/əʊ/</span><img src="../img/s_259_28a.png" alt="Khẩu hình âm /əʊ/"><div class="cap">Bắt đầu /ə/<br>Chu môi sang /ʊ/</div><div class="words"><div class="word"><button class="play sm" data-say="w-go" aria-label="Nghe">▶</button>go<span class="m">đi</span></div><div class="word"><button class="play sm" data-say="w-home" aria-label="Nghe">▶</button>home<span class="m">nhà</span></div><div class="word"><button class="play sm" data-say="w-phone" aria-label="Nghe">▶</button>phone<span class="m">điện thoại</span></div></div></div><div class="snd long"><span class="lab">KẾT THÚC Ở /ə/</span><span class="sym">/ɪə/</span><img src="../img/s_26a_259.png" alt="Khẩu hình âm /ɪə/"><div class="cap">Bắt đầu /ɪ/<br>Thả lỏng về /ə/</div><div class="words"><div class="word"><button class="play sm" data-say="w-here" aria-label="Nghe">▶</button>here<span class="m">ở đây</span></div><div class="word"><button class="play sm" data-say="w-near" aria-label="Nghe">▶</button>near<span class="m">gần</span></div><div class="word"><button class="play sm" data-say="w-beer" aria-label="Nghe">▶</button>beer<span class="m">bia</span></div></div></div></div><div class="pair"><div class="snd short"><span class="lab">KẾT THÚC Ở /ə/</span><span class="sym">/eə/</span><img src="../img/s_65_259.png" alt="Khẩu hình âm /eə/"><div class="cap">Bắt đầu /e/<br>Thả lỏng về /ə/</div><div class="words"><div class="word"><button class="play sm" data-say="w-hair" aria-label="Nghe">▶</button>hair<span class="m">tóc</span></div><div class="word"><button class="play sm" data-say="w-chair" aria-label="Nghe">▶</button>chair<span class="m">cái ghế</span></div><div class="word"><button class="play sm" data-say="w-where" aria-label="Nghe">▶</button>where<span class="m">ở đâu</span></div></div></div><div class="snd long"><span class="lab">KẾT THÚC Ở /ə/</span><span class="sym">/ʊə/</span><img src="../img/s_28a_259.png" alt="Khẩu hình âm /ʊə/"><div class="cap">Môi tròn /ʊ/<br>Thả lỏng về /ə/</div><div class="words"><div class="word"><button class="play sm" data-say="w-tour" aria-label="Nghe">▶</button>tour<span class="m">chuyến tham quan</span></div><div class="word"><button class="play sm" data-say="w-pure" aria-label="Nghe">▶</button>pure<span class="m">tinh khiết</span></div><div class="word"><button class="play sm" data-say="w-cure" aria-label="Nghe">▶</button>cure<span class="m">chữa khỏi</span></div></div></div></div></div><div class="tipbox">Lỗi hay gặp: name → "nem" (thiếu phần lướt) · go → "gô" · here → "hi" (bỏ âm /ə/ cuối).</div><div class="banner">Nối âm</div><p class="note">Các từ trong câu được nói liền, không ngắt rời từng từ. Dấu <b style="color:var(--or)">‿</b> là chỗ nối. Bấm loa để nghe.</p><div class="rules"><div class="rcard"><h3>Phụ âm + nguyên âm → nối liền</h3><div style="display:flex;flex-direction:column;gap:6px"><div class="lk"><button class="play sm" data-say="x-come-in" aria-label="Nghe">▶</button><span>come<i>‿</i>in</span><span class="say">→ "co-min"</span><span class="m">mời vào</span></div><div class="lk"><button class="play sm" data-say="x-an-apple" aria-label="Nghe">▶</button><span>an<i>‿</i>apple</span><span class="say">→ "a-napple"</span><span class="m">một quả táo</span></div><div class="lk"><button class="play sm" data-say="x-turn-off" aria-label="Nghe">▶</button><span>turn<i>‿</i>off</span><span class="say">→ "tur-noff"</span><span class="m">tắt</span></div><div class="lk"><button class="play sm" data-say="x-pick-it-up" aria-label="Nghe">▶</button><span>pick<i>‿</i>it<i>‿</i>up</span><span class="say">→ "pi-ki-tup"</span><span class="m">nhặt lên</span></div></div></div><div class="rcard"><h3>Hai âm giống nhau → đọc một lần</h3><div style="display:flex;flex-direction:column;gap:6px"><div class="lk"><button class="play sm" data-say="x-bus-stop" aria-label="Nghe">▶</button><span>bus<i>‿</i>stop</span><span class="say">→ "bu-stop"</span><span class="m">bến xe buýt</span></div><div class="lk"><button class="play sm" data-say="x-big-girl" aria-label="Nghe">▶</button><span>big<i>‿</i>girl</span><span class="say">→ "bi-girl"</span><span class="m">cô bé lớn</span></div><div class="lk"><button class="play sm" data-say="x-good-day" aria-label="Nghe">▶</button><span>good<i>‿</i>day</span><span class="say">→ "goo-day"</span><span class="m">ngày tốt lành</span></div><div class="lk"><button class="play sm" data-say="x-black-cat" aria-label="Nghe">▶</button><span>black<i>‿</i>cat</span><span class="say">→ "bla-cat"</span><span class="m">mèo đen</span></div></div></div><div class="rcard"><h3>/t/, /d/ + you → "ch", "j"</h3><div style="display:flex;flex-direction:column;gap:6px"><div class="lk"><button class="play sm" data-say="x-meet-you" aria-label="Nghe">▶</button><span>meet<i>‿</i>you</span><span class="say">→ "mee-chu"</span><span class="m">gặp bạn</span></div><div class="lk"><button class="play sm" data-say="x-did-you" aria-label="Nghe">▶</button><span>did<i>‿</i>you</span><span class="say">→ "di-ju"</span><span class="m">bạn đã…</span></div><div class="lk"><button class="play sm" data-say="x-what-you" aria-label="Nghe">▶</button><span>what<i>‿</i>you</span><span class="say">→ "wha-chu"</span><span class="m">những gì bạn</span></div><div class="lk"><button class="play sm" data-say="x-would-you" aria-label="Nghe">▶</button><span>would<i>‿</i>you</span><span class="say">→ "wu-ju"</span><span class="m">bạn có muốn…</span></div></div></div><div class="rcard"><h3>Nguyên âm + nguyên âm → thêm /j/ hoặc /w/</h3><div style="display:flex;flex-direction:column;gap:6px"><div class="lk"><button class="play sm" data-say="x-i-am" aria-label="Nghe">▶</button><span>I<i>‿</i>am</span><span class="say">→ "I-(y)am"</span><span class="m">tôi là</span></div><div class="lk"><button class="play sm" data-say="x-go-out" aria-label="Nghe">▶</button><span>go<i>‿</i>out</span><span class="say">→ "go-(w)out"</span><span class="m">đi ra ngoài</span></div><div class="lk"><button class="play sm" data-say="x-do-it" aria-label="Nghe">▶</button><span>do<i>‿</i>it</span><span class="say">→ "do-(w)it"</span><span class="m">làm đi</span></div><div class="lk"><button class="play sm" data-say="x-the-end" aria-label="Nghe">▶</button><span>the<i>‿</i>end</span><span class="say">→ "the-(y)end"</span><span class="m">kết thúc</span></div></div></div><div class="rcard"><h3>Đọc cả câu</h3><div style="display:flex;flex-direction:column;gap:6px"><div class="lk"><button class="play sm" data-say="x-is-it-ok" aria-label="Nghe">▶</button><span>Is<i>‿</i>it OK?</span></div><div class="lk"><button class="play sm" data-say="x-i-m-at-home" aria-label="Nghe">▶</button><span>I'm<i>‿</i>at home.</span></div><div class="lk"><button class="play sm" data-say="x-come-in-please" aria-label="Nghe">▶</button><span>Come<i>‿</i>in, please.</span></div><div class="lk"><button class="play sm" data-say="x-turn-it-off" aria-label="Nghe">▶</button><span>Turn<i>‿</i>it<i>‿</i>off.</span></div><div class="lk"><button class="play sm" data-say="x-get-up-at-six" aria-label="Nghe">▶</button><span>Get<i>‿</i>up<i>‿</i>at six.</span></div></div></div></div></template>
+<script src="/assets/audio-ctl.js"></script>
+<script>
+const PLAYI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem('pa_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pa_'+k,JSON.stringify(v))}catch(e){}}};
+let voice=st.get('voice','f');
+const sfx=new Audio();
+function say(key){sfx.pause();sfx.src='../a/'+key+'_'+voice+'.mp3';sfx.currentTime=0;sfx.play().catch(()=>{})}
+const pbtn=(key,cls='')=>`<button class="play ${cls}" data-say="${key}" aria-label="Nghe">${PLAYI}</button>`;
+const W=w=>'w-'+slug(w), X=s=>'x-'+slug(s);
+const MEAN={"sit": "ngồi", "ship": "con tàu", "live": "sống", "see": "nhìn", "sheep": "con cừu", "leave": "rời đi", "bed": "giường", "ten": "số 10", "pen": "bút", "bad": "tệ", "cat": "con mèo", "man": "đàn ông", "cup": "cái cốc", "bus": "xe buýt", "love": "yêu", "car": "ô tô", "start": "bắt đầu", "father": "bố", "hot": "nóng", "dog": "con chó", "shop": "cửa hàng", "door": "cửa", "talk": "nói chuyện", "short": "ngắn", "book": "sách", "good": "tốt", "put": "đặt", "food": "đồ ăn", "blue": "xanh dương", "school": "trường học", "about": "về", "banana": "quả chuối", "teacher": "giáo viên", "bird": "con chim", "work": "làm việc", "learn": "học", "office": "văn phòng", "happy": "vui vẻ", "pretty": "xinh đẹp", "hotel": "khách sạn", "machine": "máy móc", "begin": "bắt đầu", "relax": "thư giãn", "decide": "quyết định", "invite": "mời", "open": "mở", "visit": "thăm", "listen": "nghe", "happen": "xảy ra", "station": "nhà ga", "music": "âm nhạc", "city": "thành phố", "traffic": "giao thông", "birthday": "sinh nhật", "airport": "sân bay", "homework": "bài tập về nhà", "bedroom": "phòng ngủ", "vietnamese": "người / tiếng Việt", "japanese": "người / tiếng Nhật", "engineer": "kỹ sư", "employee": "nhân viên", "teach": "dạy", "worker": "công nhân", "help": "giúp", "helpful": "có ích", "kind": "tốt bụng", "kindness": "lòng tốt", "day": "ngày", "name": "tên", "cake": "bánh ngọt", "my": "của tôi", "time": "thời gian", "nine": "số 9", "boy": "con trai", "toy": "đồ chơi", "oil": "dầu", "now": "bây giờ", "house": "ngôi nhà", "cow": "con bò", "go": "đi", "home": "nhà", "phone": "điện thoại", "here": "ở đây", "near": "gần", "beer": "bia", "hair": "tóc", "chair": "cái ghế", "where": "ở đâu", "tour": "chuyến tham quan", "pure": "tinh khiết", "cure": "chữa khỏi", "pay": "trả tiền", "job": "công việc", "key": "chìa khóa", "big": "to", "egg": "quả trứng", "five": "số 5", "fish": "con cá", "coffee": "cà phê", "very": "rất", "have": "có", "think": "nghĩ", "three": "số 3", "bath": "bồn tắm", "this": "cái này", "that": "cái kia", "mother": "mẹ", "sister": "chị / em gái", "zoo": "sở thú", "nose": "cái mũi", "is": "thì, là", "she": "cô ấy", "tv": "ti vi", "usually": "thường xuyên", "asia": "châu Á", "lunch": "bữa trưa", "june": "tháng Sáu", "orange": "quả cam", "no": "không", "sing": "hát", "long": "dài", "morning": "buổi sáng", "hi": "xin chào", "like": "thích", "hello": "xin chào", "red": "màu đỏ", "run": "chạy", "sorry": "xin lỗi", "we": "chúng tôi", "water": "nước", "window": "cửa sổ", "yes": "vâng", "you": "bạn", "yellow": "màu vàng"};
+const QUIZ=[{"id": "p1", "name": "Nguyên âm đôi", "qs": [{"type": "listen", "audio": "w-now", "q": "Nghe và chọn từ bạn nghe được", "opts": ["now", "no"], "a": 0, "ex": "now /naʊ/ có âm /aʊ/: mở to miệng rồi chu môi. no /nəʊ/ có âm /əʊ/."}, {"type": "listen", "audio": "w-boy", "q": "Nghe và chọn từ bạn nghe được", "opts": ["boy", "buy"], "a": 0, "ex": "boy /bɔɪ/ bắt đầu bằng môi tròn /ɔː/. buy /baɪ/ bắt đầu bằng /a/ mở to miệng."}, {"type": "listen", "audio": "w-hair", "q": "Nghe và chọn từ bạn nghe được", "opts": ["here", "hair"], "a": 1, "ex": "hair /heə/ bắt đầu bằng /e/. here /hɪə/ bắt đầu bằng /ɪ/."}, {"type": "choice", "q": "Phiên âm đúng của từ <span class=\"t\">phone</span> là:", "opts": ["/fəʊn/", "/fɔːn/", "/fɒn/"], "a": 0, "ex": "phone có âm /əʊ/: bắt đầu /ə/ rồi chu môi sang /ʊ/. Không đọc thành \"phôn\"."}, {"type": "choice", "q": "Từ nào có âm /aɪ/?", "opts": ["time", "name", "home"], "a": 0, "ex": "time /taɪm/. name có /eɪ/, home có /əʊ/."}, {"type": "choice", "q": "Đọc <span class=\"t\">name</span> thành \"nem\" là sai vì:", "opts": ["Thiếu phần lướt sang /ɪ/", "Thiếu âm /n/ cuối", "Sai trọng âm"], "a": 0, "ex": "Nguyên âm đôi /eɪ/ phải lướt từ /e/ sang /ɪ/: name /neɪm/."}, {"type": "choice", "q": "Nguyên âm đôi nào kết thúc ở /ə/?", "opts": ["/ɪə/", "/aɪ/", "/aʊ/"], "a": 0, "ex": "/ɪə/, /eə/, /ʊə/ kết thúc ở /ə/. /aɪ/ kết thúc ở /ɪ/, /aʊ/ kết thúc ở /ʊ/."}, {"type": "listen", "ext": 1, "audio": "w-rice", "q": "Nghe và chọn từ bạn nghe được", "opts": ["race", "rice"], "a": 1, "ex": "rice /raɪs/ (gạo) có âm /aɪ/. race /reɪs/ (cuộc đua) có âm /eɪ/."}, {"type": "choice", "ext": 1, "q": "Phiên âm đúng của từ <span class=\"t\">cake</span> là:", "opts": ["/keɪk/", "/kek/", "/kaɪk/"], "a": 0, "ex": "cake /keɪk/ có âm /eɪ/ như day, name."}, {"type": "choice", "ext": 1, "q": "Từ nào có âm /eə/?", "opts": ["where", "near", "pure"], "a": 0, "ex": "where /weə/. near có /ɪə/, pure có /ʊə/."}]}, {"id": "p2", "name": "Nối âm", "qs": [{"type": "choice", "audio": "x-come-in-please", "q": "<span class=\"t\">come in</span> được đọc liền thành:", "opts": ["\"co-min\"", "\"come / in\"", "\"co-me-in\""], "a": 0, "ex": "Phụ âm cuối /m/ nối sang nguyên âm đầu của in: co-min."}, {"type": "choice", "audio": "x-an-apple", "q": "<span class=\"t\">an apple</span> được đọc liền thành:", "opts": ["\"a-napple\"", "\"an / apple\"", "\"a-pple\""], "a": 0, "ex": "Phụ âm /n/ nối sang nguyên âm /æ/: a-napple."}, {"type": "choice", "audio": "x-bus-stop", "q": "Trong <span class=\"t\">bus stop</span>, hai âm /s/ giống nhau thì:", "opts": ["Đọc một lần", "Đọc cả hai lần", "Bỏ cả hai"], "a": 0, "ex": "Hai âm giống nhau đứng cạnh nhau chỉ đọc một lần: bu-stop."}, {"type": "choice", "audio": "x-nice-to-meet-you", "q": "<span class=\"t\">meet you</span> nghe gần giống:", "opts": ["\"mee-chu\"", "\"mee-tu\"", "\"mee-du\""], "a": 0, "ex": "/t/ + you → \"ch\": mee-chu."}, {"type": "choice", "audio": "x-let-s-go-out", "q": "Trong <span class=\"t\">go out</span>, giữa hai nguyên âm có thêm âm:", "opts": ["/w/", "/j/", "/t/"], "a": 0, "ex": "go kết thúc bằng /ʊ/ nên thêm /w/: go-(w)out."}, {"type": "choice", "audio": "x-i-am-a-teacher", "q": "Trong <span class=\"t\">I am</span>, giữa hai nguyên âm có thêm âm:", "opts": ["/j/", "/w/", "/r/"], "a": 0, "ex": "I kết thúc bằng /ɪ/ nên thêm /j/: I-(y)am."}, {"type": "choice", "audio": "x-turn-it-off", "q": "Câu <span class=\"t\">Turn it off.</span> nối âm ở đâu?", "opts": ["Turn‿it‿off", "Turn it / off", "Không nối"], "a": 0, "ex": "/n/ nối sang it, /t/ nối sang off: tur-ni-toff."}, {"type": "choice", "ext": 1, "audio": "x-did-you-see-it", "q": "<span class=\"t\">did you</span> nghe gần giống:", "opts": ["\"di-ju\"", "\"di-du\"", "\"di-chu\""], "a": 0, "ex": "/d/ + you → \"j\": di-ju."}, {"type": "choice", "ext": 1, "audio": "x-a-black-cat", "q": "<span class=\"t\">black cat</span> được đọc:", "opts": ["\"bla-cat\" (âm /k/ đọc một lần)", "\"black / cat\" (ngắt rời)", "\"bla-ca\""], "a": 0, "ex": "Hai âm /k/ đứng cạnh nhau chỉ đọc một lần."}, {"type": "choice", "ext": 1, "audio": "x-get-up-at-six", "q": "Câu <span class=\"t\">Get up at six.</span> nối âm ở đâu?", "opts": ["Get‿up‿at six", "Get up / at six", "Get‿up at‿six"], "a": 0, "ex": "/t/ nối sang up, /p/ nối sang at: ge-tu-pat six."}]}];
+
+const QK='q2_';
+const $=id=>document.getElementById(id), V=$('V');
+let tab='on';
+document.querySelectorAll('#TB button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
+function route(){tab=(location.hash||'').slice(1)==='bt'?'bt':'on';render()}
+function setVoice(v){voice=v;st.set('voice',v);$('vf').setAttribute('aria-pressed',v==='f');$('vm').setAttribute('aria-pressed',v==='m')}
+$('vf').onclick=()=>setVoice('f');$('vm').onclick=()=>setVoice('m');setVoice(voice);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function render(){
+ document.querySelectorAll('#TB button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ sfx.pause(); V.innerHTML='';
+ if(tab==='on'){V.innerHTML=$('REV').innerHTML;V.querySelectorAll('.play').forEach(b=>b.innerHTML=PLAYI);hydrateVideos()} else renderQuiz();
+}
+const VB={};
+function hydrateVideos(){
+ V.querySelectorAll('video[data-src]').forEach(v=>{
+  const p=v.dataset.src;
+  const set=u=>{v.src=u;v.addEventListener('loadedmetadata',()=>{try{if(v.currentTime<0.1)v.currentTime=0.6}catch(e){}},{once:true})};
+  if(VB[p]){set(VB[p]);return}
+  fetch(p).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{VB[p]=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));set(VB[p])}).catch(()=>set(p+'#t=0.6'));
+ });
+}
+let QP=null,qi=0,res=[],only=null;
+function renderQuiz(){
+ const best=st.get(QK+'best',{});
+ V.innerHTML=`<div class="parts">${QUIZ.map(p=>`<button class="part ${QP&&QP.id===p.id?'on':''}" data-p="${p.id}"><b>${p.name}</b><span>10 câu${best[p.id]!=null?' · cao nhất '+best[p.id]+'/10':''}</span></button>`).join('')}</div><div id="QZ"></div>`;
+ V.querySelectorAll('.part').forEach(b=>b.onclick=()=>{QP=QUIZ.find(p=>p.id===b.dataset.p);qi=0;res=[];only=null;renderQuiz()});
+ if(!QP){$('QZ').innerHTML='<p class="soon">Chọn một phần để bắt đầu. Mỗi phần 10 câu: 7 câu theo bài học, 3 câu mở rộng.</p>';return}
+ showQ();
+}
+function order(){return only||QP.qs.map((_,i)=>i)}
+function showQ(){
+ const ids=order(); if(qi>=ids.length)return showEnd();
+ const q=QP.qs[ids[qi]], Z=$('QZ');
+ let body='';
+ if(q.type==='listen'||q.type==='choice') {const pm=q.opts.map((_,i)=>i).sort(()=>Math.random()-.5);body=`${q.audio?`<div>${pbtn(q.audio)}</div>`:''}<div class="opts">${pm.map(i=>`<button class="opt" data-i="${i}">${esc(q.opts[i])}</button>`).join('')}</div>`}
+ if(q.type==='stress') body=`<div class="center"><div>${pbtn(W(q.w))}</div><div class="syl">${q.syl.map((s,i)=>`<button class="opt" data-i="${i}">${esc(s)}</button>`).join('')}</div><p class="note">${esc(q.w)} · ${MEAN[q.w.toLowerCase()]||{window:'cửa sổ',repeat:'nhắc lại',nineteen:'số 19'}[q.w]||''}</p></div>`;
+ const qt=q.type==='stress'?'Bấm vào âm tiết được nhấn':q.q;
+ Z.innerHTML=`<div class="q"><div class="prog"><span>Câu ${qi+1}/${ids.length}</span><div class="bar"><i style="width:${qi/ids.length*100}%"></i></div></div>
+  <div class="qtop"><span class="pill ${q.ext?'ext':''}">${q.ext?'Mở rộng':'Trong bài'}</span></div><p class="qtext">${qt}</p>${body}<div id="FB"></div></div>`;
+ Z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,+b.dataset.i===q.a,b));
+}
+function answer(q,ok,btn){
+ const Z=$('QZ');Z.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add('good')});
+ if(btn&&!ok)btn.classList.add('bad');
+ res.push({i:order()[qi],ok});
+ $('FB').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="h">${ok?'Chính xác!':'Chưa đúng'}</b><div>${q.ex}</div></div><div class="rowbtn" style="margin-top:12px"><button class="btn" id="NX">${qi+1<order().length?'Câu tiếp':'Xem kết quả'}</button></div>`;
+ $('NX').onclick=()=>{qi++;showQ()};$('NX').focus();
+}
+function showEnd(){
+ const n=res.filter(x=>x.ok).length,tot=res.length,wrong=res.filter(x=>!x.ok).map(x=>x.i);
+ if(!only){const best=st.get(QK+'best',{});best[QP.id]=Math.max(best[QP.id]||0,n);st.set(QK+'best',best)}
+ $('QZ').innerHTML=`<div class="center"><div class="score">${n}/${tot}</div><p class="note">${n===tot?'Xuất sắc! Bạn làm đúng hết.':n>=tot*0.7?'Làm tốt! Xem lại các câu sai bên dưới.':'Ôn lại phần Ôn bài rồi làm lại nhé.'}</p>
+  ${wrong.length?`<div class="review">${wrong.map(i=>{const q=QP.qs[i];return `<div><b>${q.type==='stress'?esc(q.w):q.q}</b><br>${q.ex}</div>`}).join('')}</div>`:''}
+  <div class="rowbtn" style="justify-content:center">${wrong.length?'<button class="btn" id="RW">Làm lại câu sai</button>':''}<button class="btn alt" id="RA">Làm lại từ đầu</button></div></div>`;
+ if(wrong.length)$('RW').onclick=()=>{only=wrong;qi=0;res=[];showQ()};
+ $('RA').onclick=()=>{only=null;qi=0;res=[];showQ()};
+}
+['contextmenu','copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest('input,textarea'))e.preventDefault()}));
+window.addEventListener('hashchange',route);route();
+</script>
+</body></html>
