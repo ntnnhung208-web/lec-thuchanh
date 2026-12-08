@@ -221,3 +221,52 @@ body.rec .stage{border-radius:0;box-shadow:none}
 .lay-pat .note{font-size:1.6cqw}
 .chip b{font-size:2.3cqw}.chip small{font-size:1.45cqw}.chip{padding:.55cqw 1.2cqw}
 .chips .cl{font-size:1.9cqw}
+/* ===== v2: chữ to hơn, toàn màn hình, chạm để nghe lại ===== */
+.body,.col{overflow:hidden}
+.sc{padding:2.6cqw 3cqw 2.4cqw}
+.sc .hd{margin-bottom:1.3cqw}
+.pill{font-size:1.6cqw}
+.sc .ttl{font-size:3.1cqw}
+.note{font-size:2.2cqw;padding:1cqw 1.5cqw}
+.pat{font-size:3.8cqw}.pat small{font-size:2.2cqw}
+ul.lst li{font-size:2.8cqw}
+.turn .vi{font-size:2.6cqw}
+.turn .en{font-size:4.2cqw}
+.turn.sent .en{font-size:3.8cqw}
+.turn .en .ipa{font-size:2.3cqw}
+.badge{font-size:1.6cqw}
+.lay-list .turn .vi{font-size:2cqw}.lay-list .turn .en{font-size:3cqw}
+.lay-grp .cardx .cv{font-size:2.1cqw}
+.lay-grp .cardx .en{font-size:2.9cqw}
+.lay-grp .cardx .en .ipa{font-size:1.7cqw}
+.grid[style*="--n:6"] .cardx .en{font-size:2cqw}
+.grid[style*="--n:6"] .cardx .cv{font-size:1.6cqw}
+.lay-sentp .col{gap:1.6cqw}
+.lay-sentp .turn{padding:1.6cqw 2cqw}
+.lay-sentp .turn .vi{font-size:3cqw}.lay-sentp .turn .en{font-size:4.4cqw}
+.chip b{font-size:2.6cqw}.chip small{font-size:1.7cqw}.chips .cl{font-size:2.2cqw}
+.lay-pat .pat{font-size:3.4cqw}.lay-pat .note{font-size:2cqw}
+.ab .q{font-size:2.5cqw}.ab .o{font-size:3.2cqw}.ab .ex{font-size:2.1cqw}
+.tile{font-size:3cqw}.ord .en{font-size:3.6cqw}
+.bub .en{font-size:2.9cqw}.bub .vi{font-size:1.9cqw}
+.lay-dlg .bub .en{font-size:2.3cqw}.lay-dlg .bub .vi{font-size:1.55cqw}
+.lay-dub .bub .en{font-size:2.5cqw}.lay-dub .bub .vi{font-size:1.7cqw}
+.lay-pic .turn .vi{font-size:3cqw}.lay-pic .turn .en{font-size:4.4cqw}
+.lay-pic .bub .en{font-size:3.2cqw}.lay-pic .bub .vi{font-size:2.1cqw}
+.q3 .qq{font-size:2.5cqw}.q3 .oo span{font-size:2.1cqw}
+.frame div{font-size:4.2cqw}
+.legend{font-size:2.4cqw}.legend .badge{font-size:1.9cqw}
+[data-en]{cursor:pointer}
+.flash{animation:fl .6s}
+@keyframes fl{0%{box-shadow:0 0 0 0 #E8782C99}100%{box-shadow:0 0 0 1.2cqw #E8782C00}}
+/* toàn màn hình (cả iPhone: giả lập bằng fixed) */
+body.fs{overflow:hidden}
+body.fs #player{position:fixed;inset:0;z-index:50;background:#120A1C;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body.fs .stage{width:min(100vw,calc((100vh - 64px)*16/9));border-radius:0}
+body.fs .ctl{margin:8px 0 0}
+body.fs .ctl .btn.ghost{background:#2A1C3E;color:#E9DDFB}
+body.fs .hint{display:none}
+#player:fullscreen{background:#120A1C}
+body.fs .btn{padding:6px 14px;font-size:13px}
+body.fs .stage{width:min(100vw,calc((100vh - 46px)*16/9))}
+body.fs .ctl{gap:6px;margin:6px 0 0}
