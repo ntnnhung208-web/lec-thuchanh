@@ -198,3 +198,9 @@ ol.mark .an{font-size:14px;color:var(--mu)}ol.mark .an b{color:var(--ink)}
 .kwq b{color:var(--pu);font-size:17px}
 .kwq .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .kwq .opts button{text-align:center;font:700 17px var(--serif);color:var(--ink)}
+
+.certbox{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;border-radius:16px;padding:16px;margin:14px 0}
+.certbox b{font-size:18px}.certbox span{color:var(--mu)}
+.certbox.ok{background:#FFF4EA;border:2px solid var(--or)}.certbox.ok b{color:var(--or)}
+.certbox.no{background:var(--lav);border:2px dashed var(--line)}.certbox.no b{color:var(--pu)}
+.certbox .btn{margin-top:6px}

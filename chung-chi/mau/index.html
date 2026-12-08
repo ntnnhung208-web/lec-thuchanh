@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu certificate E4B · LEC</title>
+<style>body{margin:0;background:#F4EEFA;font-family:Arial,sans-serif;padding:20px 16px}h1{color:#5D0390;font-size:20px;text-align:center;margin:0 0 14px}canvas{display:block;width:100%;max-width:1100px;margin:0 auto 24px;border-radius:12px;box-shadow:0 8px 30px rgba(93,3,144,.15)}p{text-align:center}button{background:#E8782C;color:#fff;border:0;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}</style></head><body>
+<h1>Mẫu certificate · Hoàn thành Chặng 0</h1>
+<canvas id="c"></canvas>
+<p><button id="b">Thử nhận certificate (nhập tên)</button></p>
+<script src="/assets/cert.js"></script>
+<script>
+const S0={code:'C0',stage:'Chặng 0 · Khởi động',goal:'Nghe ra và đọc chuẩn 44 âm IPA, trọng âm, nối âm, ngữ điệu',pct:92};
+LEC_CERT.draw(document.getElementById('c'),{...S0,name:'Nguyễn Thu Hà',date:'2026-12-09'});
+document.getElementById('b').onclick=()=>LEC_CERT.open(S0);
+</script></body></html>

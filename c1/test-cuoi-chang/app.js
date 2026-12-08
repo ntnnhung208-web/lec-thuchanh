@@ -147,10 +147,12 @@ function result(){
    <div class="sc">${retry?score+'/'+tot:pts.toString().replace('.',',')+'<small>/10</small>'}</div>
    ${retry?'':`<div class="stars">${[1,2,3].map(n=>`<i class="${n<=stars?'on':''}">★</i>`).join('')}</div>`}
    <p>${msg}${newBest?'<br><b class="nb">Kỷ lục mới của bạn!</b>':''}${!retry&&prev&&!newBest?'<br>Điểm cao nhất của bạn: '+(prev.pct/10).toString().replace('.',',')+'/10':''}</p>
+   ${retry?'':(pct>=85?`<div class="certbox ok"><b>🎓 Bạn đạt ${pct}% – đủ điều kiện nhận certificate!</b><span>Chúc mừng bạn đã hoàn thành Chặng 1 cùng Cô Lucy.</span><button class="btn" id="getcert">Nhận certificate</button></div>`:`<div class="certbox no"><b>Bạn ơi, hãy làm lại để nhận certificate từ LEC nhé!</b><span>Bạn đang đạt ${pct}%, cần từ 85% trở lên. Ôn lại các câu sai rồi thử lại, bạn làm được mà!</span></div>`)}
    <div class="acts">${wrong.length?`<button class="btn" id="fixw">Làm lại ${wrong.length} câu sai</button>`:''}<button class="btn alt" id="again">Làm lại cả bài</button>
    ${pass||retry?`<button class="btn${wrong.length?' alt':''}" data-go="tro-choi">Chơi trò chơi ›</button>`:''}</div></div>
    <div class="card"><h3>Chấm bài · ${score} đúng, ${tot-score} sai</h3><ol class="mark">${log.map(x=>`<li class="${x.ok?'ok':'no'}"><span class="mk">${x.ok?'✓':'✗'}</span><span class="tx"><span class="ql">${esc(qLabel(x.q))}</span>${x.ok?`<span class="an">${esc(qRight(x.q))}</span>`:`<span class="an">${x.q.t==='w'?'Bạn gõ':'Bạn chọn'}: <s>${esc(strip(x.given||'—'))}</s> → Đáp án: <b>${esc(qRight(x.q))}</b></span>`}</span></li>`).join('')}</ol></div>`;
   $('#again').onclick=()=>{startTest();window.scrollTo({top:0})};
+  if($('#getcert'))$('#getcert').onclick=()=>window.LEC_CERT&&LEC_CERT.open({code:'C1',stage:'Chặng 1 · 90 ngày Nói Được',goal:'Tự giới thiệu, hỏi đáp và tự xoay xở các tình huống hằng ngày bằng tiếng Anh',pct});
   if(wrong.length)$('#fixw').onclick=()=>{startTest(shuf(wrong).map(q=>({...q,w:null})));window.scrollTo({top:0})};
   window.scrollTo({top:0});
 }
