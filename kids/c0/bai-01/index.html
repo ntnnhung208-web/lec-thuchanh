@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 .btn.ghost{background:var(--soft);color:var(--ink)}
 .btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .stagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 max(2vw,12px)}
-.stage{position:relative;width:min(100%,calc((100svh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
+.stage{position:relative;width:min(100%,calc((100svh - 215px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .hot{position:absolute;border-radius:50%;cursor:pointer;padding:0}
 .hot::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid var(--sun);opacity:0;transition:opacity .2s}
@@ -49,6 +49,16 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 .dots::-webkit-scrollbar{display:none}
 .dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:600 13px Fredoka;flex:none,sans-serif;cursor:pointer}
 .dot.on{background:var(--sun);color:var(--deep)}
+.player{display:flex;align-items:center;gap:10px;margin:8px auto 0;width:min(100% - 2*max(3vw,16px),760px);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px 6px 6px}
+.pb{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--sun);color:var(--deep);cursor:pointer;display:grid;place-items:center}
+.pb.sm{width:36px;height:36px;background:rgba(255,255,255,.16);color:#fff}
+.pb svg{width:20px;height:20px}
+.pb:disabled{opacity:.4;cursor:default}
+.pmid{flex:1;display:flex;flex-direction:column;gap:2px}
+.plab{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.prow{display:flex;align-items:center;gap:8px}
+.prow input{flex:1;accent-color:var(--sun);height:22px;cursor:pointer}
+.ptime{font-size:13px;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hint{font-size:14px;opacity:.7;margin:6px 0 0;text-align:center;padding:0 16px 6px}
 :fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
 @media(max-width:600px){.bar{flex-wrap:wrap;justify-content:space-between}.bar .btn{flex:1 1 40%;max-width:48%}.dots{order:3;width:100%;justify-content:flex-start}.dot{width:28px;height:28px;font-size:12px}.top .n{display:none}.btn{padding:10px 12px;font-size:14px}#fs{font-size:0;padding:10px 14px}#fs::before{content:'⛶';font-size:18px}}
@@ -62,7 +72,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
   <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Trình chiếu</button>
 </div>
 <div class="stagewrap"><div class="stage" id="stage"><img id="slide" alt="Slide bài học"></div></div>
-<p class="hint">Bấm vào loa trên slide để nghe. Dùng phím ← → hoặc nút bên dưới để chuyển slide.</p>
+<div class="player" id="player">
+  <button class="pb" id="pPlay" aria-label="Phát / tạm dừng" disabled><svg viewBox="0 0 24 24"><path id="pIco" fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+  <div class="pmid"><div class="plab" id="pLab">Bấm vào loa trên slide để nghe</div>
+    <div class="prow"><input type="range" id="pSeek" min="0" max="1000" value="0" disabled aria-label="Tua"><span class="ptime" id="pTime">0:00 / 0:00</span></div></div>
+  <button class="pb sm" id="pRe" aria-label="Nghe lại" disabled><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+  <button class="pb sm" id="pStop" aria-label="Dừng" disabled><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+</div>
+<p class="hint">Bấm loa trên slide để nghe. Phím ← → để chuyển slide, phím cách để tạm dừng.</p>
 <div class="bar">
   <button class="btn ghost" id="prev">← Trước</button>
   <div class="dots" id="dots"></div>
@@ -96,13 +113,26 @@ const stage=document.getElementById('stage'),img=document.getElementById('slide'
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
 for(let k=1;k<=12;k++){const p=new Image();p.src=`img/s-${String(k).padStart(2,'0')}.jpg`}
-function stop(){audio.pause();queue=[];if(cur)cur.classList.remove('play');cur=null}
-function playList(list,el){stop();queue=list.slice();cur=el;el.classList.add('play');next1()}
-function next1(){const f=queue.shift();if(!f){if(cur)cur.classList.remove('play');cur=null;return}audio.src=`a/${f}.mp3`;audio.play().catch(()=>{})}
+const LAB={s01_intro:'Lumi: Hello, everyone!',s02_lumi:"Lumi: Hi! I'm Lumi.",s02_kai:"Kai: Hello! I'm Kai.",w_hello:'Hello',w_hi:'Hi',w_goodbye:'Goodbye',w_bye:'Bye',s05_kai:"Kai: What's your name?",s05_lumi:"Lumi: I'm Lumi.",chant_1:'Chant: Hello, hello,',chant_2:"Chant: what's your name?",chant_3:"Chant: I'm Lumi, I'm Lumi,",chant_4:"Chant: that's my name!",chant_full:'Chant cả bài',s07_lumi:"I'm Lumi.",s07_kai:"I'm Kai.",s07_bop:"I'm Bop.",pop_hi:'Loa 1',pop_goodbye:'Loa 2',pop_name:'Loa 3',pop_bye:'Loa 4',pop_hello:'Loa 5',s09_bop:"Bop: What's your name?",s09_lumi:"Lumi: I'm Lumi.",s09_kai:"Kai: I'm Kai.",s09_momo:"Momo: I'm Momo.",s10_bop:"Bop: What's your name?",s10_turn:'Bop: Your turn!',s11_1:'Câu 1',s11_2:'Câu 2',s11_3:'Câu 3',s12_outro:'Goodbye!',song:'Bài hát: Hello, My Friend!'};
+const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
+const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
+let last=null,seeking=false;
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function ui(){const on=!!audio.src&&last;[pPlay,pSeek,pRe,pStop].forEach(b=>b.disabled=!on);pIco.setAttribute('d',audio.paused?PLAY:PAUSE);
+  if(!seeking)pSeek.value=audio.duration?audio.currentTime/audio.duration*1000:0;pTime.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)}
+['play','pause','timeupdate','loadedmetadata','ended','emptied'].forEach(e=>audio.addEventListener(e,ui));
+function stop(){audio.pause();queue=[];if(cur)cur.classList.remove('play');cur=null;try{audio.currentTime=0}catch(e){}ui()}
+function playList(list,el){audio.pause();queue=[];if(cur)cur.classList.remove('play');queue=list.slice();cur=el;last={list:list.slice(),el};el.classList.add('play');next1()}
+function next1(){const f=queue.shift();if(!f){if(cur)cur.classList.remove('play');cur=null;ui();return}pLab.textContent=LAB[f]||f;audio.src=`a/${f}.mp3`;audio.play().catch(()=>{})}
 audio.addEventListener('ended',next1);
+pPlay.onclick=()=>{if(!last)return;if(audio.paused){if(audio.ended||!cur){playList(last.list,last.el)}else audio.play().catch(()=>{})}else audio.pause()};
+pRe.onclick=()=>{if(last)playList(last.list,last.el)};
+pStop.onclick=stop;
+pSeek.oninput=()=>{seeking=true;if(audio.duration)pTime.textContent=fmt(pSeek.value/1000*audio.duration)+' / '+fmt(audio.duration)};
+pSeek.onchange=()=>{if(audio.duration)audio.currentTime=pSeek.value/1000*audio.duration;seeking=false;ui()};
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);stage.appendChild(el);return el}
 function show(k){
-  stop();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
+  stop();last=null;audio.removeAttribute('src');pLab.textContent='Bấm vào loa trên slide để nghe';ui();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
   img.src=`img/s-${String(i+1).padStart(2,'0')}.jpg`;
   stage.querySelectorAll('.hot,.sing,.pop,.star,.ring').forEach(e=>e.remove());
   const rings=(d.ring||[]).map(([x,y])=>place(Object.assign(document.createElement('div'),{className:'ring'}),x,y,1.74,.94));
@@ -120,7 +150,7 @@ function show(k){
 document.getElementById('prev').onclick=()=>show(i-1);
 document.getElementById('next').onclick=()=>show(i+1);
 dots.onclick=e=>{const k=e.target.dataset.k;if(k!=null)show(+k)};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();pPlay.click()}if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()}catch(e){}};
 show(0);
 }
