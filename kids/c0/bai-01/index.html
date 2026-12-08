@@ -14,7 +14,7 @@
    COLOUR deep purple surround, white ink, sun-yellow and candy pink accents from the slides
    TYPE Fredoka for everything
    LAYOUT laptop: slide fills the width under a slim bar, controls below; phone: same order, stacked */
-:root{color-scheme:dark;--bg:#2d1460;--ink:#fff;--deep:#2d1460;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16)}
+:root{color-scheme:dark;--bg:#2d1460;--ink:#fff;--deep:#2d1460;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16);--orange:#ff8a1f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
@@ -48,7 +48,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 .dots{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
 .dots::-webkit-scrollbar{display:none}
 .dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:600 13px Fredoka;flex:none,sans-serif;cursor:pointer}
-.dot.on{background:var(--sun);color:var(--deep)}
+.dot.on{background:var(--orange);color:#fff}
+#next{background:var(--orange);color:#fff}
 .player{display:flex;align-items:center;gap:10px;margin:8px auto 0;width:min(100% - 2*max(3vw,16px),760px);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px 6px 6px}
 .pb{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--sun);color:var(--deep);cursor:pointer;display:grid;place-items:center}
 .pb.sm{width:36px;height:36px;background:rgba(255,255,255,.16);color:#fff}
