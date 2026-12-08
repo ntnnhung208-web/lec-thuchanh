@@ -299,3 +299,14 @@ ul.lst li{font-size:3.2cqw}
 .big .ipa{font-size:3.4cqw;color:#E9DDFB;font-weight:500;margin-top:-.4cqw}
 .big .v{font-size:4.4cqw}
 .lay-hero .big .e{font-size:6.6cqw}
+/* ===== v4: nền trắng gradient cho màn mở đầu/chuyển phần, logo E4B tròn ===== */
+.logo{height:6.2cqw;width:6.2cqw;top:2cqw;right:2.6cqw;border-radius:50%;opacity:1;box-shadow:0 .3cqw 1.2cqw rgba(93,3,144,.18)}
+.lay-sec .sc,.lay-hero .sc{background:linear-gradient(135deg,#FFFFFF 0%,#F7F0FE 55%,#FFF0E4 100%)}
+.lay-sec .ttl,.lay-hero .ttl{color:#5D0390}
+.lay-sec .big .e,.lay-hero .big .e{color:#5D0390}
+.lay-sec .big .v,.lay-hero .big .v{color:#E8782C}
+.lay-sec .big .ipa,.lay-hero .big .ipa{color:#7B2FB5}
+.lay-hero .pic{border:.3cqw solid #E4D9F0}
+.legend{color:#1E1430}
+.sc .hd{padding-right:8cqw}
+.lay-hero .body.wimg .pic{margin-top:2.4cqw}
