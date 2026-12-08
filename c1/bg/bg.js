@@ -10,6 +10,7 @@ function play(t,v){return new Promise(r=>{if(REC)return r();const s=t==='dialog'
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function scramble(en){const w=en.replace(/[.?!]$/,'').split(' ');let o=sh(w);if(o.join(' ')===w.join(' '))o=w.slice().reverse();return o}
 const roleName=k=>(D.roles[k]||[k])[0], roleV=k=>(D.roles[k]||[0,'f'])[1];
+const IP=t=>D.ipa&&D.ipa[t]?`<span class="ip">${esc(D.ipa[t])}</span>`:'';
 const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror="this.remove()">`:''}<div class="ph">${cap||''}</div></div>`;
 
 /* ---------- build steps & DOM for each screen ---------- */
@@ -29,13 +30,13 @@ function build(S,si){
     if(t==='pat'){h+=`<div class="pat it" id="${e}">${esc(b[1])}<small>${esc(b[2])}</small></div>`;steps.push({on:[e]});continue}
     if(t==='card'){
       const o=b[5]||{};if(!grid.length)h+='%%GRID%%';
-      grid.push(`<div class="cardx it" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${esc(b[3])}${b[4]?`<span class="ipa">${esc(b[4])}</span>`:''}</div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`);
+      grid.push(`<div class="cardx it" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${esc(b[3])}${IP(b[3])}</div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`);
       steps.push({on:[e],pend:e,cd:['turn',o.t||4]});steps.push({rev:e,say:[b[3]]});lastByEn[b[3]]=e;continue}
     if(t==='chips'){h+=`<div class="chips it" id="${e}"><span class="cl">${esc(b[1])}</span>${b[2].map(c=>`<button class="chip" data-say="${esc(c[0])}"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`;steps.push({on:[e]});continue}
     if(t==='turn'){
       const o=b[4]||{};const kind=o.kind||'';const secs=o.t||5;
       if(typeof o.pic==='string'){pics.push({e,k:o.pic,vi:b[2],en:b[3],secs});continue}
-      const en=o.multi?o.multi.map(esc).join('<br>'):esc(b[3]||'');
+      const en=o.multi?o.multi.map(t=>esc(t)+IP(t)).join(''):esc(b[3]||'')+(o.kind==='word'?'':IP(b[3]||''));
       h+=`<div class="turn it ${kind}" id="${e}" data-en="${esc(o.multi?o.multi.join('|'):(b[3]||''))}"><div class="vi">${esc(b[2])}</div>${b[3]?`<div class="en hid">${en}${o.ipa?`<span class="ipa">${esc(o.ipa)}</span>`:''}</div>`:''}<div class="echo" hidden><span class="badge b-echo">↻ BẠN NÓI LẠI</span></div></div>`;
       steps.push({on:[e],pend:e,cd:['turn',secs]});
       if(b[3])steps.push({rev:e,say:o.multi||[b[3]]});
@@ -43,19 +44,19 @@ function build(S,si){
     if(t==='echo'){
       const tgt=lastByEn[b[1]];
       if(tgt){steps.push({echo:tgt,say:[b[1]],cd:['echo',3]});continue}
-      h+=`<div class="turn it sent" id="${e}" data-en="${esc(b[1])}"><div class="en">${esc(b[1])}</div><div class="echo" hidden><span class="badge b-echo">↻ BẠN NÓI LẠI</span></div></div>`;
+      h+=`<div class="turn it sent" id="${e}" data-en="${esc(b[1])}"><div class="en">${esc(b[1])}${IP(b[1])}</div><div class="echo" hidden><span class="badge b-echo">↻ BẠN NÓI LẠI</span></div></div>`;
       steps.push({on:[e],echo:e,say:[b[1]],cd:['echo',3]});lastByEn[b[1]]=e;continue}
     if(t==='ab'){
       h+=`<div class="ab it" id="${e}" data-en="${esc(b[2][b[3]])}"><div class="q">${esc(b[1])} – câu nào đúng?</div><div class="opts">${b[2].map((x,i)=>`<div class="o ${i===b[3]?'ok':'no'}"><b>${'AB'[i]}</b>${esc(x)}</div>`).join('')}</div><div class="ex">✓ ${esc(b[4])}</div></div>`;
       steps.push({on:[e],cd:['turn',5]});steps.push({ans:e,say:[b[2][b[3]]]});lastByEn[b[2][b[3]]]=e;continue}
     if(t==='order'){
-      h+=`<div class="ord it" id="${e}" data-en="${esc(b[1])}"><div class="tiles">${scramble(b[1]).map(w=>`<span class="tile">${esc(w)}</span>`).join('')}</div><div class="en" style="visibility:hidden">${esc(b[1])}</div></div>`;
+      h+=`<div class="ord it" id="${e}" data-en="${esc(b[1])}"><div class="tiles">${scramble(b[1]).map(w=>`<span class="tile">${esc(w)}</span>`).join('')}</div><div class="en" style="visibility:hidden">${esc(b[1])}${IP(b[1])}</div></div>`;
       steps.push({on:[e],pend:e,cd:['turn',7]});steps.push({ordrev:e,say:[b[1]]});lastByEn[b[1]]=e;continue}
     if(t==='ask'||t==='line'){
-      const r=b[1];h+=`<div class="say it ${r}" id="${e}" data-en="${esc(b[2])}" data-v="${roleV(r)}"><div class="av ${r}">${esc(roleName(r))}</div><div class="bub"><div class="en">${esc(b[2])}</div><div class="vi">${esc(b[3])}</div></div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`;
+      const r=b[1];h+=`<div class="say it ${r}" id="${e}" data-en="${esc(b[2])}" data-v="${roleV(r)}"><div class="av ${r}">${esc(roleName(r))}</div><div class="bub"><div class="en">${esc(b[2])}${IP(b[2])}</div><div class="vi">${esc(b[3])}</div></div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`;
       steps.push({on:[e],cur:e,say:[b[2]],v:roleV(r)});lastByEn[b[2]]=e;continue}
     if(t==='dub'){
-      h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}</div><div class="vi">${esc(b[2])}</div></div></div>`;
+      h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}${IP(b[1])}</div><div class="vi">${esc(b[2])}</div></div></div>`;
       steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e,say:[b[1]],v:'f'});continue}
     if(t==='q3'){
       h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;

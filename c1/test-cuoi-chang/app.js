@@ -152,7 +152,7 @@ function result(){
    ${pass||retry?`<button class="btn${wrong.length?' alt':''}" data-go="tro-choi">Chơi trò chơi ›</button>`:''}</div></div>
    <div class="card"><h3>Chấm bài · ${score} đúng, ${tot-score} sai</h3><ol class="mark">${log.map(x=>`<li class="${x.ok?'ok':'no'}"><span class="mk">${x.ok?'✓':'✗'}</span><span class="tx"><span class="ql">${esc(qLabel(x.q))}</span>${x.ok?`<span class="an">${esc(qRight(x.q))}</span>`:`<span class="an">${x.q.t==='w'?'Bạn gõ':'Bạn chọn'}: <s>${esc(strip(x.given||'—'))}</s> → Đáp án: <b>${esc(qRight(x.q))}</b></span>`}</span></li>`).join('')}</ol></div>`;
   $('#again').onclick=()=>{startTest();window.scrollTo({top:0})};
-  if($('#getcert'))$('#getcert').onclick=()=>window.LEC_CERT&&LEC_CERT.open({code:'C1',stage:'Chặng 1 · 90 ngày Nói Được',goal:'Tự giới thiệu, hỏi đáp và tự xoay xở các tình huống hằng ngày bằng tiếng Anh',pct});
+  if($('#getcert'))$('#getcert').onclick=()=>window.LEC_CERT&&LEC_CERT.open({code:'C1',stage:'Chặng 1 · 90 ngày Nói Được',goal:'Đạt trình độ giao tiếp cơ bản: tự giới thiệu, hỏi đáp, xử lý tình huống hằng ngày',pct});
   if(wrong.length)$('#fixw').onclick=()=>{startTest(shuf(wrong).map(q=>({...q,w:null})));window.scrollTo({top:0})};
   window.scrollTo({top:0});
 }
