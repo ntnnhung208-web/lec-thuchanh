@@ -85,7 +85,7 @@ let si=0,k=0,auto=false,timer=null,run=0;
 const stage=$('#stage');
 function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.innerHTML=SC[si].html;$('#cnt').textContent=`${si+1} / ${SC.length}`;
   stage.querySelector('.prog').style.width=((si+1)/SC.length*100)+'%';
-  document.querySelectorAll('.nav button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
+  document.querySelectorAll('#nav button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
   for(let j=0;j<k;j++)apply(SC[si].steps[j],true)}
 function el(id){return id?document.getElementById(id):null}
 function ring(kind,n){const r=stage.querySelector('.ring');if(!r)return;if(!kind){r.hidden=true;return}r.hidden=false;r.className='ring'+(kind==='echo'?' echo':'');r.querySelector('.lb').textContent=kind==='echo'?'BẠN NÓI LẠI':'ĐẾN LƯỢT BẠN';r.querySelector('.n').textContent=n;const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='hidden'}
@@ -151,7 +151,7 @@ function script(){
 }
 
 /* ---------- init ---------- */
-function nav(){let h='',p=0;D.screens.forEach((S,i)=>{if(S.p!==p){if(p)h+='<span class="sep"></span>';p=S.p;h+=`<span class="cnt" style="min-width:auto">P${p}</span>`}h+=`<button data-s="${i}" title="${esc(S.k+' · '+S.t)}">${i+1}</button>`});$('#nav').innerHTML=h;
+function nav(){if(!$('#nav'))return;let h='',p=0;D.screens.forEach((S,i)=>{if(S.p!==p){if(p)h+='<span class="sep"></span>';p=S.p;h+=`<span class="cnt" style="min-width:auto">P${p}</span>`}h+=`<button data-s="${i}" title="${esc(S.k+' · '+S.t)}">${i+1}</button>`});$('#nav').innerHTML=h;
   $('#nav').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){go(+b.dataset.s,0)}}}
 function mode(){const sc=location.hash==='#kich-ban';$('#script').hidden=!sc;$('#player').hidden=sc;document.querySelectorAll('.tabs a[data-m]').forEach(a=>a.classList.toggle('on',a.dataset.m==='b'));if(sc)script();
   const m=/^#s(\d+)$/.exec(location.hash);if(m)go(Math.min(SC.length-1,+m[1]-1),0)}
