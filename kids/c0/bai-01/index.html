@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LEC Kids Bài 1 Hello</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, children's classroom
+   IDEA the lesson deck itself, presented like a slide show with live speaker buttons
+   PICTURE the full 16:9 slide, as large as the screen allows
+   COLOUR deep night-blue stage, white, sunny yellow and candy pink accents from the slides
+   TYPE Fredoka for everything
+   LAYOUT laptop: slide fills the width under a slim bar, controls below; phone: same order, stacked */
+:root{color-scheme:light dark;--bg:light-dark(#1d2a5c,#111a3d);--ink:#fff;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top h1{font-size:clamp(17px,2.4vw,24px);font-weight:600;margin:0;flex:1;letter-spacing:-.01em}
+.top .n{font-size:15px;opacity:.8;white-space:nowrap}
+.btn{font:600 15px Fredoka,sans-serif;color:#1d2a5c;background:var(--sun);border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:#fff}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 max(2vw,12px)}
+.stage{position:relative;width:min(100%,calc((100svh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hot{position:absolute;border-radius:50%;cursor:pointer;padding:0}
+.hot::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid var(--sun);opacity:0;transition:opacity .2s}
+.hot:hover::after,.hot:focus-visible::after{opacity:1}
+.hot.play::after{opacity:1;animation:pulse .9s ease-in-out infinite}
+.hot{background:#fff;border:3px solid #7c4dcc;box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;color:#7c4dcc;font:700 clamp(9px,1.6vw,20px) Fredoka,sans-serif}
+.hot svg{width:62%;height:62%}
+.hot.num svg{width:46%;height:46%}
+.pop{position:absolute;border-radius:50%;border:0;background:transparent;cursor:pointer}
+.star{position:absolute;pointer-events:none;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.star.on{transform:scale(1)}
+.ring{position:absolute;border:4.5px solid #3cb371;border-radius:30px;pointer-events:none;opacity:0;transform:scale(.6);transition:all .3s}
+.ring.on{opacity:1;transform:scale(1)}
+.sing{position:absolute;left:32%;top:47%;width:36%;height:12.5%;border-radius:999px;background:var(--pink);border:4px solid #fff;color:#fff;font:700 clamp(13px,2.6vw,30px) Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.sing.play{animation:bob .6s ease-in-out infinite alternate}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.hot.play::after,.sing.play{animation:none}}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:#fff;font:600 13px Fredoka,sans-serif;cursor:pointer}
+.dot.on{background:var(--sun);color:#1d2a5c}
+.hint{font-size:14px;opacity:.75;text-align:center;padding:0 16px 6px}
+:fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
+@media(max-width:600px){.dot{width:26px;height:26px;font-size:12px}.top .n{display:none}}
+</style>
+
+</head>
+<body>
+<div class="top">
+  <h1>LEC Kids · Chặng 0 · Bài 1: Hello!</h1>
+  <span class="n" id="count">1 / 12</span>
+  <button class="btn ghost" id="fs" aria-label="Toàn màn hình">⛶ Trình chiếu</button>
+</div>
+<div class="stagewrap"><div class="stage" id="stage"><img id="slide" alt="Slide bài học"></div></div>
+<p class="hint">Bấm vào loa trên slide để nghe. Dùng phím ← → hoặc nút bên dưới để chuyển slide.</p>
+<div class="bar">
+  <button class="btn ghost" id="prev">← Trước</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="next">Tiếp →</button>
+</div>
+
+<script>
+{
+// hotspots: [x,y,size] in inches on a 10 x 5.625 slide, then audio file(s)
+const SPK='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#ffc93c" stroke="#d98e00" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+// speaker: [x,y,size,audio(s),label,reveal ids]
+const S=[
+ {spk:[[9.25,.25,.5,'s01_intro']]},
+ {spk:[[5.30,.95,.5,'s02_lumi'],[7.35,2.45,.5,'s02_kai']]},
+ {spk:[[4.05,1.30,.5,'w_hello'],[8.50,1.30,.5,'w_hi']]},
+ {spk:[[4.05,1.30,.5,'w_goodbye'],[8.50,1.30,.5,'w_bye']]},
+ {spk:[[6.70,.95,.5,'s05_kai'],[7.25,2.55,.5,'s05_lumi']]},
+ {spk:[[2.50,1.47,.45,'chant_1'],[2.50,2.37,.45,'chant_2'],[2.50,3.27,.45,'chant_3'],[2.50,4.17,.45,'chant_4'],[8.05,.30,.62,'chant_1,chant_2,chant_3,chant_4']]},
+ {spk:[[2.71,1.33,.38,'s07_lumi'],[5.86,1.33,.38,'s07_kai'],[9.01,1.33,.38,'s07_bop']]},
+ {spk:[[3.95,4.87,.56,'pop_hi','1'],[4.73,4.87,.56,'pop_goodbye','2'],[5.51,4.87,.56,'pop_name','3'],[6.29,4.87,.56,'pop_bye','4'],[7.07,4.87,.56,'pop_hello','5']],
+  pop:[[2.7,.95],[4.95,1.1],[7.2,.9],[3.6,2.85],[5.85,3.0],[8.05,2.8]]},
+ {spk:[[3.40,.85,.45,'s09_bop'],[5.37,.90,.42,'s09_lumi'],[7.32,.90,.42,'s09_kai'],[9.27,1.40,.42,'s09_momo']]},
+ {spk:[[7.75,.90,.5,'s10_bop'],[7.95,2.70,.5,'s10_turn']]},
+ {spk:[[9.45,1.45,.45,'s11_1','',0],[9.45,2.78,.45,'s11_2','',1],[9.45,4.11,.45,'s11_3','',2]],
+  ring:[[5.43,1.23],[5.43,2.56],[7.18,3.89]],ystar:[1.43,2.76,4.09]},
+ {spk:[[9.25,.25,.5,'s12_outro']],sing:1}
+];
+const P=(v,d)=>v/d*100+'%';
+const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
+const audio=new Audio();let i=0,cur=null,queue=[];
+dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
+for(let k=1;k<=12;k++){const p=new Image();p.src=`img/s-${String(k).padStart(2,'0')}.jpg`}
+function stop(){audio.pause();queue=[];if(cur)cur.classList.remove('play');cur=null}
+function playList(list,el){stop();queue=list.slice();cur=el;el.classList.add('play');next1()}
+function next1(){const f=queue.shift();if(!f){if(cur)cur.classList.remove('play');cur=null;return}audio.src=`a/${f}.mp3`;audio.play().catch(()=>{})}
+audio.addEventListener('ended',next1);
+function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);stage.appendChild(el);return el}
+function show(k){
+  stop();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
+  img.src=`img/s-${String(i+1).padStart(2,'0')}.jpg`;
+  stage.querySelectorAll('.hot,.sing,.pop,.star,.ring').forEach(e=>e.remove());
+  const rings=(d.ring||[]).map(([x,y])=>place(Object.assign(document.createElement('div'),{className:'ring'}),x,y,1.74,.94));
+  const stars=(d.ystar||[]).map(y=>{const e=place(Object.assign(document.createElement('div'),{className:'star'}),8.85,y,.55,.55);e.innerHTML=STAR;return e});
+  (d.pop||[]).forEach(([x,y])=>{const b=place(Object.assign(document.createElement('button'),{className:'pop'}),x,y,1.75,1.75);b.setAttribute('aria-label','Bong bóng');
+    const st=place(Object.assign(document.createElement('div'),{className:'star'}),x+.42,y+.42,.9,.9);st.innerHTML=STAR;
+    b.onclick=()=>{st.classList.toggle('on');if(st.classList.contains('on')){const p=new Audio('a/sfx_pop.mp3');p.play().catch(()=>{})}}});
+  d.spk.forEach(([x,y,s,f,lab,rv])=>{const b=place(Object.assign(document.createElement('button'),{className:'hot'+(lab?' num':'')}),x,y,s,s);
+    b.setAttribute('aria-label','Nghe');b.innerHTML=SPK+(lab||'');
+    b.onclick=()=>{if(cur===b){stop();return}playList(f.split(','),b);if(rv!=null){setTimeout(()=>{rings[rv].classList.add('on');stars[rv].classList.add('on')},2200)}}});
+  if(d.sing){const b=document.createElement('button');b.className='sing';b.innerHTML='🔊 Sing along!';b.onclick=()=>cur===b?stop():playList(['song'],b);stage.appendChild(b)}
+  dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
+  count.textContent=`${i+1} / ${S.length}`;
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+dots.onclick=e=>{const k=e.target.dataset.k;if(k!=null)show(+k)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()}catch(e){}};
+show(0);
+}
+</script>
+
+</body>
+</html>
