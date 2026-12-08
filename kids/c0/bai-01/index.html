@@ -11,20 +11,19 @@
 /* VOICE occasion, children's classroom
    IDEA the lesson deck itself, presented like a slide show with live speaker buttons
    PICTURE the full 16:9 slide, as large as the screen allows
-   COLOUR deep night-blue stage, white, sunny yellow and candy pink accents from the slides
+   COLOUR deep purple surround, white ink, sun-yellow and candy pink accents from the slides
    TYPE Fredoka for everything
    LAYOUT laptop: slide fills the width under a slim bar, controls below; phone: same order, stacked */
-:root{color-scheme:light dark;--bg:light-dark(#1d2a5c,#111a3d);--ink:#fff;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.14)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#2d1460;--ink:#fff;--deep:#2d1460;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px,env(safe-area-inset-right,0px)) 8px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .top h1{font-size:clamp(17px,2.4vw,24px);font-weight:600;margin:0;flex:1;letter-spacing:-.01em}
 .top .n{font-size:15px;opacity:.8;white-space:nowrap}
-.btn{font:600 15px Fredoka,sans-serif;color:#1d2a5c;background:var(--sun);border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
-.btn.ghost{background:var(--soft);color:#fff}
-.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{font:600 15px Fredoka,sans-serif;color:var(--deep);background:var(--sun);white-space:nowrap;flex:none;border:0;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .stagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 max(2vw,12px)}
 .stage{position:relative;width:min(100%,calc((100svh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
@@ -45,13 +44,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 @keyframes pulse{50%{transform:scale(1.15)}}
 @keyframes bob{to{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.hot.play::after,.sing.play{animation:none}}
-.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:wrap}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:#fff;font:600 13px Fredoka,sans-serif;cursor:pointer}
-.dot.on{background:var(--sun);color:#1d2a5c}
-.hint{font-size:14px;opacity:.75;text-align:center;padding:0 16px 6px}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px max(3vw,16px) calc(12px + env(safe-area-inset-bottom,0px));flex-wrap:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+.dots::-webkit-scrollbar{display:none}
+.dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:600 13px Fredoka;flex:none,sans-serif;cursor:pointer}
+.dot.on{background:var(--sun);color:var(--deep)}
+.hint{font-size:14px;opacity:.7;margin:6px 0 0;text-align:center;padding:0 16px 6px}
 :fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
-@media(max-width:600px){.dot{width:26px;height:26px;font-size:12px}.top .n{display:none}}
+@media(max-width:600px){.bar{flex-wrap:wrap;justify-content:space-between}.bar .btn{flex:1 1 40%;max-width:48%}.dots{order:3;width:100%;justify-content:flex-start}.dot{width:28px;height:28px;font-size:12px}.top .n{display:none}.btn{padding:10px 12px;font-size:14px}#fs{font-size:0;padding:10px 14px}#fs::before{content:'⛶';font-size:18px}}
 </style>
 
 </head>
