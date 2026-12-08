@@ -270,3 +270,29 @@ body.fs .hint{display:none}
 body.fs .btn{padding:6px 14px;font-size:13px}
 body.fs .stage{width:min(100vw,calc((100vh - 46px)*16/9))}
 body.fs .ctl{gap:6px;margin:6px 0 0}
+/* ===== v3: chữ bên trái TO hơn nữa ===== */
+.body.wimg{grid-template-columns:1fr 33%}
+.note{font-size:2.7cqw}
+.turn .vi{font-size:3.1cqw}
+.turn .en{font-size:5cqw}
+.turn.sent .en{font-size:4.6cqw}
+.turn.word .en{font-size:5.6cqw}
+.lay-pic .turn .vi{font-size:3.4cqw}.lay-pic .turn .en{font-size:5.2cqw}
+.lay-pic .bub .en{font-size:3.8cqw}.lay-pic .bub .vi{font-size:2.5cqw}
+.lay-pic .av{width:5.4cqw;height:5.4cqw;font-size:1.8cqw}
+.lay-sentp .turn .vi{font-size:3.4cqw}.lay-sentp .turn .en{font-size:5.2cqw}
+.lay-list .turn .vi{font-size:2.4cqw}.lay-list .turn .en{font-size:3.6cqw}
+.lay-chain .turn .en{font-size:4cqw}
+ul.lst li{font-size:3.2cqw}
+.chip b{font-size:3cqw}.chip small{font-size:1.9cqw}.chips .cl{font-size:2.5cqw}
+.lay-pat .pat{font-size:4cqw}.lay-pat .note{font-size:2.4cqw}
+.ab .q{font-size:2.9cqw}.ab .o{font-size:3.6cqw}.ab .ex{font-size:2.4cqw}
+.tile{font-size:3.4cqw}.ord .en{font-size:4.2cqw}
+.q3 .qq{font-size:3cqw}.q3 .oo span{font-size:2.5cqw}.listen{font-size:2.6cqw}
+.lay-dlg .bub .en{font-size:2.5cqw}
+.lay-dub .bub .en{font-size:2.9cqw}.lay-dub .bub .vi{font-size:1.9cqw}
+.frame div{font-size:4.8cqw}
+.big .e{font-size:7cqw}.big .v{font-size:3.2cqw}
+.lay-dlg .bub .en,.lay-dub .bub .en{font-size:3.4cqw}.lay-dlg .bub .vi,.lay-dub .bub .vi{font-size:2.2cqw}
+.lay-dlg .av,.lay-dub .av{width:5cqw;height:5cqw;font-size:1.6cqw}
+.lay-dlg .col,.lay-dub .col{gap:1.3cqw}.lay-dlg .bub,.lay-dub .bub{padding:1cqw 1.5cqw}
