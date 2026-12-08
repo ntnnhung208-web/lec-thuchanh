@@ -14,7 +14,7 @@
    COLOUR deep purple surround, white ink, sun-yellow and candy pink accents from the slides
    TYPE Fredoka for everything
    LAYOUT laptop: slide fills the width under a slim bar, controls below; phone: same order, stacked */
-:root{color-scheme:dark;--bg:#4a1466;--ink:#fff;--deep:#4a1466;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16);--orange:#ff8a1f}
+:root{color-scheme:dark;--bg:#2d1460;--ink:#fff;--deep:#2d1460;--pink:#f25c8b;--sun:#ffc93c;--soft:rgba(255,255,255,.16);--orange:#ff8a1f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
@@ -26,7 +26,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 .btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .stagewrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 max(2vw,12px)}
 .stage{position:relative;width:min(100%,calc((100svh - 215px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;touch-action:pan-x pan-y pinch-zoom;box-shadow:0 8px 30px rgba(0,0,0,.35);background:#cfe9ff}
-.zm{position:relative;width:calc(100% * var(--z,1));aspect-ratio:16/9;container-type:inline-size}
+.zm{position:relative;width:calc(100% * var(--z,1));aspect-ratio:16/9;container-type:inline-size;transition:opacity .17s ease}
+.zm.out{opacity:0}
+@media(prefers-reduced-motion:reduce){.zm{transition:none}}
 .stage.zoomed{overflow:auto;cursor:grab}
 .stage.zoomed.drag{cursor:grabbing}
 .zm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;user-select:none;-webkit-user-drag:none}
@@ -52,8 +54,8 @@ body.fs .stage{width:min(100%,calc((100svh - 150px)*16/9));border-radius:8px}
 .ring.on{opacity:1;transform:scale(1)}
 .ktitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--pink);color:#fff;font:700 max(13px,3.6cqw) Fredoka,sans-serif;padding:.2em .9em;border-radius:999px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15);white-space:nowrap}
 .kara{position:absolute;left:29%;right:24%;top:20%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center}
-.kl{font:700 max(10px,2.6cqw)/1.15 Fredoka,sans-serif;color:#4a1466;opacity:.35;transition:all .35s}
-.kl.k0{font-size:max(13px,4.2cqw);opacity:1;color:#4a1466;background:#fff;padding:.25em .5em;border-radius:22px;box-shadow:0 4px 0 rgba(74,20,102,.12)}
+.kl{font:700 max(10px,2.6cqw)/1.15 Fredoka,sans-serif;color:#2d1460;opacity:.35;transition:all .35s}
+.kl.k0{font-size:max(13px,4.2cqw);opacity:1;color:#2d1460;background:#fff;padding:.25em .5em;border-radius:22px;box-shadow:0 4px 0 rgba(45,20,96,.12)}
 .kvi{font:500 max(10px,2.3cqw)/1.2 Fredoka,sans-serif;color:#7c4dcc;margin-top:.25em}
 .kw{display:inline-block;padding:0 .12em;border-radius:.3em;transition:background .12s,color .12s,transform .12s}
 .kw.done{color:#ff8a1f}
@@ -140,7 +142,7 @@ const P=(v,d)=>v/d*100+'%';
 const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
 const audio=new Audio();let i=0,cur=null,queue=[];
 dots.innerHTML=S.map((_,k)=>`<button class="dot" data-k="${k}" aria-label="Slide ${k+1}">${k+1}</button>`).join('');
-for(let k=1;k<=12;k++){const p=new Image();p.src=`img/s-${String(k).padStart(2,'0')}.jpg`}
+
 const LAB={s01_intro:'Lumi: Hello, everyone!',s02_lumi:"Lumi: Hi! I'm Lumi.",s02_kai:"Kai: Hello! I'm Kai.",w_hello:'Hello',w_hi:'Hi',w_goodbye:'Goodbye',w_bye:'Bye',s05_kai:"Kai: What's your name?",s05_lumi:"Lumi: I'm Lumi.",chant_1:'Chant: Hello, hello,',chant_2:"Chant: what's your name?",chant_3:"Chant: I'm Lumi, I'm Lumi,",chant_4:"Chant: that's my name!",chant_full:'Chant cả bài',s07_lumi:"I'm Lumi.",s07_kai:"I'm Kai.",s07_bop:"I'm Bop.",pop_hi:'Loa 1',pop_goodbye:'Loa 2',pop_name:'Loa 3',pop_bye:'Loa 4',pop_hello:'Loa 5',s09_bop:"Bop: What's your name?",s09_lumi:"Lumi: I'm Lumi.",s09_kai:"Kai: I'm Kai.",s09_momo:"Momo: I'm Momo.",s10_bop:"Bop: What's your name?",s10_turn:'Bop: Your turn!',s11_1:'Câu 1',s11_2:'Câu 2',s11_3:'Câu 3',s12_outro:'Goodbye!',song:'Bài hát: Hello, My Friend!'};
 const $=id=>document.getElementById(id),pPlay=$('pPlay'),pIco=$('pIco'),pSeek=$('pSeek'),pTime=$('pTime'),pLab=$('pLab'),pRe=$('pRe'),pStop=$('pStop');
 const PLAY='M8 5v14l11-7z',PAUSE='M7 5h4v14H7zM13 5h4v14h-4z';
@@ -175,7 +177,18 @@ function kara(t){const k=stage.querySelector('.kara');if(!k)return;
 }
 (function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);zm.appendChild(el);return el}
-function show(k){
+const IMGC={};
+function pre(name){if(!IMGC[name]){const im=new Image();im.src=`img/${name}.jpg`;IMGC[name]=(im.decode?im.decode():Promise.resolve()).catch(()=>{})}return IMGC[name]}
+let busy=0,want=null,ti=0;
+async function show(k){k=Math.max(0,Math.min(S.length-1,k));ti=k;if(busy){want=k;return}
+  if(k===i&&zm.dataset.ready){return}
+  busy=1;stop();const ready=pre(S[k].img);
+  if(zm.dataset.ready){zm.classList.add('out');await new Promise(r=>setTimeout(r,170))}
+  await ready;render(k);zm.dataset.ready=1;
+  requestAnimationFrame(()=>zm.classList.remove('out'));
+  [k+1,k-1].forEach(n=>{if(S[n])pre(S[n].img)});
+  busy=0;if(want!==null&&want!==i){const w=want;want=null;show(w)}else want=null}
+function render(k){
   if(typeof setZ==='function'&&Z>1)setZ(1);stop();last=null;audio.removeAttribute('src');pLab.textContent='Bấm vào loa trên slide để nghe';ui();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
   img.src=`img/${d.img}.jpg`;
   stage.querySelectorAll('.hot,.sing,.pop,.star,.ring,.kara,.ktitle').forEach(e=>e.remove());
@@ -194,10 +207,10 @@ function show(k){
   dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
   count.textContent=`${i+1} / ${S.length}`;
 }
-document.getElementById('prev').onclick=()=>show(i-1);
-document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('prev').onclick=()=>show(ti-1);
+document.getElementById('next').onclick=()=>show(ti+1);
 dots.onclick=e=>{const k=e.target.dataset.k;if(k!=null)show(+k)};
-document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();pPlay.click()}if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='INPUT'){e.preventDefault();pPlay.click()}if(e.key==='ArrowRight')show(ti+1);if(e.key==='ArrowLeft')show(ti-1)});
 const zm=document.getElementById('zm'),fsB=document.getElementById('fs');
 let Z=1;function setZ(z){const sx=(stage.scrollLeft+stage.clientWidth/2)/(stage.scrollWidth||1),sy=(stage.scrollTop+stage.clientHeight/2)/(stage.scrollHeight||1);
   Z=Math.max(1,Math.min(3,Math.round(z*4)/4));zm.style.setProperty('--z',Z);stage.classList.toggle('zoomed',Z>1);document.getElementById('zVal').textContent=Math.round(Z*100)+'%';
