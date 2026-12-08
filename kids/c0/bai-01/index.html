@@ -39,6 +39,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,system-ui,sans-
 .star.on{transform:scale(1)}
 .ring{position:absolute;border:4.5px solid #3cb371;border-radius:30px;pointer-events:none;opacity:0;transform:scale(.6);transition:all .3s}
 .ring.on{opacity:1;transform:scale(1)}
+.ktitle{position:absolute;left:50%;top:4%;transform:translateX(-50%);background:var(--pink);color:#fff;font:700 clamp(16px,3.4vw,40px) Fredoka,sans-serif;padding:.2em .9em;border-radius:999px;border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15);white-space:nowrap}
+.kara{position:absolute;left:29%;right:24%;top:20%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center}
+.kl{font:700 clamp(12px,2.2vw,28px)/1.15 Fredoka,sans-serif;color:#2d1460;opacity:.35;transition:all .35s}
+.kl.k0{font-size:clamp(17px,3.5vw,46px);opacity:1;background:linear-gradient(90deg,#ff8a1f var(--p,0%),#2d1460 var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;background-color:#fff;padding:.25em .6em;border-radius:22px;box-shadow:0 4px 0 rgba(45,20,96,.12)}
+.kl.k0{background:linear-gradient(90deg,#ff8a1f var(--p,0%),#2d1460 var(--p,0%)) text,#fff;-webkit-text-fill-color:transparent}
+.kl.k2{opacity:.18}
+.kplay{font:700 clamp(14px,2.4vw,28px) Fredoka,sans-serif;background:var(--orange);color:#fff;border:4px solid #fff;border-radius:999px;padding:.4em 1.1em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15);margin-bottom:2%}
+.kara.on .kplay{display:none}
 .sing{position:absolute;left:32%;top:47%;width:36%;height:12.5%;border-radius:999px;background:var(--pink);border:4px solid #fff;color:#fff;font:700 clamp(13px,2.6vw,30px) Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .sing.play{animation:bob .6s ease-in-out infinite alternate}
 @keyframes pulse{50%{transform:scale(1.15)}}
@@ -107,8 +115,11 @@ const S=[
  {spk:[[7.75,.90,.5,'s10_bop'],[7.95,2.70,.5,'s10_turn']]},
  {spk:[[9.45,1.45,.45,'s11_1','',0],[9.45,2.78,.45,'s11_2','',1],[9.45,4.11,.45,'s11_3','',2]],
   ring:[[5.43,1.23],[5.43,2.56],[7.18,3.89]],ystar:[1.43,2.76,4.09]},
- {spk:[[9.25,.25,.5,'s12_outro']],sing:1}
+ {spk:[[9.25,.25,.5,'s12_outro']]}
 ];
+S.forEach((d,k)=>d.img='s-'+String(k+1).padStart(2,'0'));
+S.splice(11,0,{img:'s-sing',spk:[],kara:1});
+const LY=[[0.6,"Let's sing!"],[2.9,"Hello, hello, hello, my friend!"],[6.9,"Hi, hi, hi! Hi, my friend!"],[10.9,"What's your name? What's your name?"],[14.4,"I'm Lumi! That's my name!"],[18.3,"Hello, hello, what's your name?"],[22.4,"I'm Kai! I'm Kai! That's my name!"],[25.9,"Hello! Hi! Clap your hands!"],[30.2,"Hello! Hi! Wave your hands!"],[33.8,"Goodbye, goodbye, goodbye, my friend!"],[37.7,"Bye-bye! Bye-bye! See you again!"],[42.3,"Yay!"],[44.5,""]];
 const P=(v,d)=>v/d*100+'%';
 const stage=document.getElementById('stage'),img=document.getElementById('slide'),dots=document.getElementById('dots'),count=document.getElementById('count');
 const audio=new Audio();let i=0,cur=null,queue=[];
@@ -131,11 +142,20 @@ pRe.onclick=()=>{if(last)playList(last.list,last.el)};
 pStop.onclick=stop;
 pSeek.oninput=()=>{seeking=true;if(audio.duration)pTime.textContent=fmt(pSeek.value/1000*audio.duration)+' / '+fmt(audio.duration)};
 pSeek.onchange=()=>{if(audio.duration)audio.currentTime=pSeek.value/1000*audio.duration;seeking=false;ui()};
+function kara(t){const k=stage.querySelector('.kara');if(!k)return;
+  let j=-1;for(let n=0;n<LY.length-1;n++)if(t>=LY[n][0]-0.15)j=n;
+  const playing=cur&&cur.id==='kplay'&&!audio.paused;k.classList.toggle('on',playing||audio.currentTime>0.1&&last&&last.list[0]==='song');
+  const L=n=>n>=0&&n<LY.length?LY[n][1]:'';
+  const a=k.querySelector('#kl0'),b=k.querySelector('#kl1'),c=k.querySelector('#kl2');
+  if(j<0){a.textContent=L(0);b.textContent=L(1);c.textContent=L(2);a.style.setProperty('--p','0%');return}
+  a.textContent=L(j);b.textContent=L(j+1);c.textContent=L(j+2);
+  const dur=(LY[j+1][0]-LY[j][0])*0.85,pr=Math.max(0,Math.min(1,(t-LY[j][0])/dur));a.style.setProperty('--p',(pr*100).toFixed(1)+'%')}
+(function loop(){if(stage.querySelector('.kara')){kara(last&&last.list[0]==='song'?audio.currentTime:0)}requestAnimationFrame(loop)})();
 function place(el,x,y,w,h){el.style.left=P(x,10);el.style.top=P(y,5.625);el.style.width=P(w,10);el.style.height=P(h,5.625);stage.appendChild(el);return el}
 function show(k){
   stop();last=null;audio.removeAttribute('src');pLab.textContent='Bấm vào loa trên slide để nghe';ui();i=Math.max(0,Math.min(S.length-1,k));const d=S[i];
-  img.src=`img/s-${String(i+1).padStart(2,'0')}.jpg`;
-  stage.querySelectorAll('.hot,.sing,.pop,.star,.ring').forEach(e=>e.remove());
+  img.src=`img/${d.img}.jpg`;
+  stage.querySelectorAll('.hot,.sing,.pop,.star,.ring,.kara,.ktitle').forEach(e=>e.remove());
   const rings=(d.ring||[]).map(([x,y])=>place(Object.assign(document.createElement('div'),{className:'ring'}),x,y,1.74,.94));
   const stars=(d.ystar||[]).map(y=>{const e=place(Object.assign(document.createElement('div'),{className:'star'}),8.85,y,.55,.55);e.innerHTML=STAR;return e});
   (d.pop||[]).forEach(([x,y])=>{const b=place(Object.assign(document.createElement('button'),{className:'pop'}),x,y,1.75,1.75);b.setAttribute('aria-label','Bong bóng');
@@ -144,7 +164,10 @@ function show(k){
   d.spk.forEach(([x,y,s,f,lab,rv])=>{const b=place(Object.assign(document.createElement('button'),{className:'hot'+(lab?' num':'')}),x,y,s,s);
     b.setAttribute('aria-label','Nghe');b.innerHTML=SPK+(lab||'');
     b.onclick=()=>{if(cur===b){stop();return}playList(f.split(','),b);if(rv!=null){setTimeout(()=>{rings[rv].classList.add('on');stars[rv].classList.add('on')},2200)}}});
-  if(d.sing){const b=document.createElement('button');b.className='sing';b.innerHTML='🔊 Sing along!';b.onclick=()=>cur===b?stop():playList(['song'],b);stage.appendChild(b)}
+  if(d.kara){const t=document.createElement('div');t.className='ktitle';t.textContent='🎵 Sing along!';stage.appendChild(t);
+    const k=document.createElement('div');k.className='kara';
+    k.innerHTML='<button class="kplay" id="kplay">▶ Bắt đầu hát</button><div class="kl k0" id="kl0"></div><div class="kl k1" id="kl1"></div><div class="kl k2" id="kl2"></div>';
+    stage.appendChild(k);const b=k.querySelector('#kplay');b.onclick=()=>{playList(['song'],b)};kara(0)}
   dots.querySelectorAll('.dot').forEach((e,n)=>e.classList.toggle('on',n===i));
   count.textContent=`${i+1} / ${S.length}`;
 }
