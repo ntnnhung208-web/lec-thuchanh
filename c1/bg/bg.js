@@ -1,0 +1,157 @@
+/* E4B · web bài giảng (flow mới). Cần window.BG_DATA. Chế độ: mặc định (học viên) · #kich-ban (kịch bản quay) · ?rec (quay màn hình) */
+(function(){
+const D=window.BG_DATA,$=s=>document.querySelector(s);
+const REC=/[?&]rec/.test(location.search);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=t=>{let s=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return s};
+const au=new Audio();au.preload='auto';
+function src(t,v){const k=D.audio[t];return k?D.aud+k+'_'+v+'.mp3':null}
+function play(t,v){return new Promise(r=>{if(REC)return r();const s=t==='dialog'?D.aud+'dialog.mp3':src(t,v||'f');if(!s)return r();au.pause();au.src=s;au.onended=r;au.onerror=r;au.play().catch(r)})}
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function scramble(en){const w=en.replace(/[.?!]$/,'').split(' ');let o=sh(w);if(o.join(' ')===w.join(' '))o=w.slice().reverse();return o}
+const roleName=k=>(D.roles[k]||[k])[0], roleV=k=>(D.roles[k]||[0,'f'])[1];
+const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror="this.remove()">`:''}<div class="ph">${cap||''}</div></div>`;
+
+/* ---------- build steps & DOM for each screen ---------- */
+function build(S,si){
+  const steps=[];let h='';let id=0;const nid=()=>`e${si}_${id++}`;
+  const els=[];const pics=[];
+  let lastByEn={};
+  if((S.lay==='sec'||S.lay==='hero')&&!S.b.some(b=>b[0]==='big'))h+=`<div class="big"><div class="e">${esc(S.t)}</div><div class="v">${esc(S.k)}</div></div>`;
+  for(const b of S.b){
+    const t=b[0];
+    if(t==='say'){continue}
+    if(t==='big'){h+=`<div class="big"><div class="e">${esc(b[1])}</div><div class="v">${esc(b[2])}</div></div>`;continue}
+    if(t==='legend'){h+=`<div class="legend"><div><span class="badge b-turn">ĐẾN LƯỢT BẠN</span> nhìn tiếng Việt / hình → bạn nói tiếng Anh trước</div><div><span class="badge b-echo">BẠN NÓI LẠI</span> cô nói một câu → bạn nói lại một câu</div><div><span class="badge b-ask">ĐÓNG VAI</span> người nước ngoài hỏi → bạn trả lời</div></div>`;continue}
+    const e=nid();
+    if(t==='list'){h+=`<ul class="lst it" id="${e}">${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;steps.push({on:[e]});continue}
+    if(t==='note'){h+=`<div class="note it" id="${e}">${esc(b[1])}</div>`;steps.push({on:[e]});continue}
+    if(t==='pat'){h+=`<div class="pat it" id="${e}">${esc(b[1])}<small>${esc(b[2])}</small></div>`;steps.push({on:[e]});continue}
+    if(t==='turn'){
+      const o=b[4]||{};const kind=o.kind||'';const secs=o.t||5;
+      if(typeof o.pic==='string'){pics.push({e,k:o.pic,vi:b[2],en:b[3],secs});continue}
+      const en=o.multi?o.multi.map(esc).join('<br>'):esc(b[3]||'');
+      h+=`<div class="turn it ${kind}" id="${e}"><div class="vi">${esc(b[2])}</div>${b[3]?`<div class="en hid">${en}${o.ipa?`<span class="ipa">${esc(o.ipa)}</span>`:''}</div>`:''}<div class="echo" hidden><span class="badge b-echo">↻ BẠN NÓI LẠI</span></div></div>`;
+      steps.push({on:[e],pend:e,cd:['turn',secs]});
+      if(b[3])steps.push({rev:e,say:o.multi||[b[3]]});
+      if(b[3])lastByEn[b[3]]=e;continue}
+    if(t==='echo'){
+      const tgt=lastByEn[b[1]];
+      if(tgt){steps.push({echo:tgt,say:[b[1]],cd:['echo',3]});continue}
+      h+=`<div class="turn it sent" id="${e}"><div class="en">${esc(b[1])}</div><div class="echo" hidden><span class="badge b-echo">↻ BẠN NÓI LẠI</span></div></div>`;
+      steps.push({on:[e],echo:e,say:[b[1]],cd:['echo',3]});lastByEn[b[1]]=e;continue}
+    if(t==='ab'){
+      h+=`<div class="ab it" id="${e}"><div class="q">${esc(b[1])} – câu nào đúng?</div><div class="opts">${b[2].map((x,i)=>`<div class="o ${i===b[3]?'ok':'no'}"><b>${'AB'[i]}</b>${esc(x)}</div>`).join('')}</div><div class="ex">✓ ${esc(b[4])}</div></div>`;
+      steps.push({on:[e],cd:['turn',5]});steps.push({ans:e,say:[b[2][b[3]]]});lastByEn[b[2][b[3]]]=e;continue}
+    if(t==='order'){
+      h+=`<div class="ord it" id="${e}"><div class="tiles">${scramble(b[1]).map(w=>`<span class="tile">${esc(w)}</span>`).join('')}</div><div class="en" style="visibility:hidden">${esc(b[1])}</div></div>`;
+      steps.push({on:[e],pend:e,cd:['turn',7]});steps.push({ordrev:e,say:[b[1]]});lastByEn[b[1]]=e;continue}
+    if(t==='ask'||t==='line'){
+      const r=b[1];h+=`<div class="say it ${r}" id="${e}"><div class="av ${r}">${esc(roleName(r))}</div><div class="bub"><div class="en">${esc(b[2])}</div><div class="vi">${esc(b[3])}</div></div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`;
+      steps.push({on:[e],cur:e,say:[b[2]],v:roleV(r)});lastByEn[b[2]]=e;continue}
+    if(t==='dub'){
+      h+=`<div class="say it A" id="${e}"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}</div><div class="vi">${esc(b[2])}</div></div></div>`;
+      steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e,say:[b[1]],v:'f'});continue}
+    if(t==='q3'){
+      h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
+      steps.push({on:[e]});els.q3=e;continue}
+    if(t==='listen'){h+=`<div class="listen it" id="${e}"><div class="wave"><i></i><i></i><i></i><i></i></div>Nghe hội thoại…</div>`;steps.push({on:[e],say:['dialog']});continue}
+    if(t==='reveal'){steps.push({ans:els.q3});continue}
+    if(t==='frame'){h+=`<div class="frame it" id="${e}">${b[1].map(x=>`<div>${esc(x)}</div>`).join('')}</div>`;steps.push({on:[e],cd:['turn',20]});continue}
+    if(t==='link'){h+=`<a class="linkbtn it" id="${e}" href="${esc(D.practice)}">Làm bài tập thực hành →</a>`;steps.push({on:[e]});continue}
+  }
+  // swap grid (thay từ nhanh)
+  if(pics.length){
+    h+=`<div class="swap">${pics.map(p=>`<div class="sw it" id="${p.e}">${PIC(p.k,'')}<div class="cap">${esc(p.vi)}</div></div>`).join('')}</div><div class="swap-ans" id="sa${si}"></div>`;
+    // insert their steps after pattern step (before the closing say): pics come after pat in data
+    const extra=[];pics.forEach(p=>{extra.push({on:[p.e],pend:p.e,cd:['turn',p.secs]});extra.push({swap:p.e,txt:p.en,sa:'sa'+si,say:[p.en]});extra.push({echo:p.e,say:[p.en],cd:['echo',3],noBadge:1})});
+    steps.push(...extra);
+  }
+  const img=S.img&&!['sec'].includes(S.lay);
+  const body=`<div class="body ${img?'wimg':''}"><div class="col">${h}</div>${img?PIC(S.img,'Ảnh minh họa'):''}</div>`;
+  const html=`<div class="sc"><div class="hd"><span class="pill">${esc(S.k)}</span><span class="ttl">${esc(S.t)}</span></div>${body}</div><img class="logo" src="${D.logo}" alt="" onerror="this.remove()"><div class="ring" hidden><span class="lb"></span><span class="n"></span></div><div class="prog"></div>`;
+  return {html,steps};
+}
+const SC=D.screens.map(build);
+
+/* ---------- player ---------- */
+let si=0,k=0,auto=false,timer=null,run=0;
+const stage=$('#stage');
+function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.innerHTML=SC[si].html;$('#cnt').textContent=`${si+1} / ${SC.length}`;
+  stage.querySelector('.prog').style.width=((si+1)/SC.length*100)+'%';
+  document.querySelectorAll('.nav button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
+  for(let j=0;j<k;j++)apply(SC[si].steps[j],true)}
+function el(id){return id?document.getElementById(id):null}
+function ring(kind,n){const r=stage.querySelector('.ring');if(!r)return;if(!kind){r.hidden=true;return}r.hidden=false;r.className='ring'+(kind==='echo'?' echo':'');r.querySelector('.lb').textContent=kind==='echo'?'BẠN NÓI LẠI':'ĐẾN LƯỢT BẠN';r.querySelector('.n').textContent=n;const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='hidden'}
+function apply(st,silent){
+  (st.on||[]).forEach(id=>{const e=el(id);if(e)e.classList.add('on')});
+  stage.querySelectorAll('.pend').forEach(x=>x.classList.remove('pend'));
+  stage.querySelectorAll('.say.cur').forEach(x=>x.classList.remove('cur'));
+  if(st.pend){el(st.pend).classList.add('pend')}
+  if(st.cur){el(st.cur).classList.add('cur')}
+  if(st.rev){const e=el(st.rev);e.querySelector('.en').classList.remove('hid');e.classList.add('done')}
+  if(st.ans){el(st.ans).classList.add('ans')}
+  if(st.ordrev){el(st.ordrev).querySelector('.en').style.visibility='visible'}
+  if(st.dubrev){el(st.dubrev).querySelector('.en').classList.remove('hid')}
+  if(st.swap){el(st.swap).classList.add('done');const a=el(st.sa);if(a)a.textContent=st.txt}
+  if(st.echo&&!st.noBadge){const x=el(st.echo).querySelector('.echo');if(x)x.hidden=false}
+}
+function stop(){run++;clearInterval(timer);au.pause();ring(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility=''}
+async function step(){
+  const my=++run;const st=SC[si].steps[k];
+  if(!st){ if(si<SC.length-1){si++;k=0;render();if(auto)setTimeout(()=>{if(my===run-0||auto)step()},700)} else {auto=false;upd()} return }
+  k++;apply(st);
+  if(REC)return;
+  if(st.say){for(const t of st.say){await play(t,st.v||'f');if(my!==run)return}}
+  if(st.cd){await countdown(st.cd[0],st.cd[1],my);if(my!==run)return}
+  if(auto&&my===run)setTimeout(()=>{if(my===run&&auto)step()},450);
+}
+function countdown(kind,n,my){return new Promise(r=>{let c=n;ring(kind,c);clearInterval(timer);timer=setInterval(()=>{if(my!==run){clearInterval(timer);return r()}c--;if(c<=0){clearInterval(timer);ring(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='';r()}else ring(kind,c)},1000)})}
+function next(){stop();step()}
+function prev(){stop();if(k>0){k=Math.max(0,k-1);render()}else if(si>0){si--;k=SC[si].steps.length;render()}}
+function go(s,kk){stop();si=s;k=0;render();if(kk){kk=Math.min(kk,SC[si].steps.length);for(let j=0;j<kk;j++){k++;apply(SC[si].steps[j],true)}}}
+function upd(){$('#auto').textContent=auto?'⏸ Dừng tự động':'▶ Học tự động';$('#auto').classList.toggle('or',auto)}
+
+/* ---------- script (kịch bản quay) ---------- */
+function script(){
+  const L=(who,cls,t,cue)=>`<div class="ln${cue?' cue':''}"><span class="who ${cls}">${who}</span><span class="tx">${t}</span></div>`;
+  const lucy=t=>L('Cô Lucy','w-lucy',esc(t));
+  let h=`<div class="scr-h"><h2>Kịch bản quay · Lesson ${D.n}: ${esc(D.en)}</h2><p>Chị chỉ đọc các dòng <b>Cô Lucy</b>. Gặp nhãn cam <b>ĐẾN LƯỢT BẠN</b> hoặc xanh <b>BẠN NÓI LẠI</b>: chị <b>không cần chờ</b>, đọc tiếp luôn, em tự chèn khoảng dừng và đếm ngược khi dựng. Dòng xám là phần em tự chèn (giọng người nước ngoài, hội thoại).</p><p>Mỗi câu tiếng Anh chị chỉ đọc một lần.</p></div>`;
+  let part=0;
+  D.screens.forEach((S,i)=>{
+    if(S.p!==part){part=S.p;h+=`<div class="ps">${['','Phần 1 · Từ vựng','Phần 2 · Nghe và nói','Phần 3 · Nghe chủ động'][part]}</div>`}
+    h+=`<div class="blk" id="m${i+1}"><h3><span>Màn ${i+1}</span><b>${esc(S.k)} · ${esc(S.t)}</b></h3>`;
+    let pics=[];
+    for(const b of S.b){const t=b[0];
+      if(t==='say')h+=lucy(b[1]);
+      else if(t==='turn'){const o=b[4]||{};if(b[1])h+=lucy(b[1]);else if(o.pic)h+=L('Màn hình','w-sys','(hình: '+esc(b[2])+')',1);
+        h+=L('ĐẾN LƯỢT BẠN','w-turn',o.free?'học viên tự nói':'học viên nói trước · '+(o.t||5)+' giây',1);
+        if(b[3])h+=lucy(o.multi?o.multi.join(' '):b[3])}
+      else if(t==='echo'){h+=lucy(b[1]);h+=L('BẠN NÓI LẠI','w-echo','học viên nói lại · 3 giây',1)}
+      else if(t==='note')h+=lucy(b[1]);
+      else if(t==='pat')h+=lucy(b[1]);
+      else if(t==='ab'){h+=lucy(`${b[1]} – câu A: ${b[2][0]} – hay câu B: ${b[2][1]}?`);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên chọn · 5 giây',1);h+=lucy(`Đáp án ${'AB'[b[3]]}: ${b[2][b[3]]} ${b[4]}`)}
+      else if(t==='order'){h+=L('Màn hình','w-sys','(chữ bị đảo: '+esc(scramble(b[1]).join(' / '))+')',1);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên xếp & nói · 7 giây',1);h+=lucy(b[1])}
+      else if(t==='ask')h+=L(roleName(b[1]),'w-sys','(em chèn giọng): '+esc(b[2]),1);
+      else if(t==='line')h+=L('Cô Lucy','w-lucy',`<em>${esc(roleName(b[1]))}:</em> ${esc(b[2])}`);
+      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói thay Lan: '+esc(b[2]),1);h+=lucy(b[1])}
+      else if(t==='listen')h+=L('Hội thoại','w-sys','(chị dừng 2 giây, em chèn hội thoại vào đây)',1);
+      else if(t==='frame')h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên dừng video và nói · '+esc(b[1].join(' · ')),1);
+    }
+    h+=`</div>`});
+  $('#script').innerHTML=h;
+}
+
+/* ---------- init ---------- */
+function nav(){let h='',p=0;D.screens.forEach((S,i)=>{if(S.p!==p){if(p)h+='<span class="sep"></span>';p=S.p;h+=`<span class="cnt" style="min-width:auto">P${p}</span>`}h+=`<button data-s="${i}" title="${esc(S.k+' · '+S.t)}">${i+1}</button>`});$('#nav').innerHTML=h;
+  $('#nav').onclick=e=>{const b=e.target.closest('button[data-s]');if(b){go(+b.dataset.s,0)}}}
+function mode(){const sc=location.hash==='#kich-ban';$('#script').hidden=!sc;$('#player').hidden=sc;document.querySelectorAll('.tabs a[data-m]').forEach(a=>a.classList.toggle('on',a.dataset.m==='b'));if(sc)script();
+  const m=/^#s(\d+)$/.exec(location.hash);if(m)go(Math.min(SC.length-1,+m[1]-1),0)}
+if(REC)document.body.classList.add('rec');
+nav();render();mode();window.addEventListener('hashchange',mode);
+$('#next').onclick=next;$('#prev').onclick=prev;
+$('#auto').onclick=()=>{auto=!auto;upd();if(auto){stop();step()}else stop()};
+stage.onclick=e=>{if(!e.target.closest('a'))next()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
+window.BG={go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say').join('+')),n:SC.length,ring,data:D};
+})();
