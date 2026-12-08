@@ -79,10 +79,10 @@ function css(){if(document.getElementById('lec-cert-css'))return;const s=documen
 .lc-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}`;document.head.appendChild(s)}
 function open(o){
   css();loadFonts();
-  let saved='';try{saved=localStorage.getItem('lec-cert-name')||''}catch(e){}
+  let saved=o.name||'';if(!saved){try{saved=localStorage.getItem('lec-cert-name')||''}catch(e){}}
   const ov=document.createElement('div');ov.className='lc-ov';
-  ov.innerHTML=`<div class="lc-box" role="dialog" aria-label="Nhận certificate"><h3>🎓 Chúc mừng bạn đạt ${o.pct}%!</h3><p>Bạn đã vượt mốc 85% của bài test cuối chặng. Nhập họ tên để nhận certificate hoàn thành ${o.stage} từ Lucina English Class.</p>
-   <div class="lc-row"><input id="lc-n" placeholder="Họ và tên của bạn" value="${saved.replace(/"/g,'&quot;')}" maxlength="40"><button class="lc-b or" id="lc-mk">Tạo certificate</button></div>
+  ov.innerHTML=`<div class="lc-box" role="dialog" aria-label="Nhận certificate"><h3>🎓 Chúc mừng bạn đạt ${o.pct}%!</h3><p>Bạn đã vượt mốc 90% của bài test cuối chặng. ${o.name?'Đây là certificate hoàn thành '+o.stage+' của bạn từ Lucina English Class.':'Nhập họ tên để nhận certificate hoàn thành '+o.stage+' từ Lucina English Class.'}</p>
+   <div class="lc-row"${o.name?' style="display:none"':''}><input id="lc-n" placeholder="Họ và tên của bạn" value="${saved.replace(/"/g,'&quot;')}" maxlength="40"><button class="lc-b or" id="lc-mk">Tạo certificate</button></div>
    <canvas id="lc-cv"></canvas>
    <div class="lc-acts"><button class="lc-b gh" id="lc-x">Đóng</button><button class="lc-b" id="lc-dl">Tải certificate (ảnh)</button></div></div>`;
   document.body.appendChild(ov);
@@ -96,5 +96,5 @@ function open(o){
     cv.toBlob(b=>{const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='Certificate-LEC-'+o.code+'-'+inp.value.trim().replace(/\s+/g,'-')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)},'image/png')};
   setTimeout(()=>inp.focus(),50);
 }
-window.LEC_CERT={open,draw,PASS:85};
+window.LEC_CERT={open,draw,PASS:90};
 })();

@@ -100,7 +100,13 @@ function buildQs(){
 function normT(s){s=s.toLowerCase().replace(/[’`]/g,"'");const C={"i'm":"i am","it's":"it is","he's":"he is","she's":"she is","what's":"what is","that's":"that is","you're":"you are"};
   return s.replace(/[a-z]+'[a-z]+/g,m=>C[m]||m).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 let Q=[],qi=0,score=0,answered=false,log=[],combo=0,retry=false;
-function startTest(qs){retry=!!qs;Q=qs||buildQs();qi=0;score=0;log=[];combo=0;showQ()}
+let certName=st.get('e4b-cert-name','');
+function startTest(qs){if(!qs&&!certName){return nameGate()}retry=!!qs;Q=qs||buildQs();qi=0;score=0;log=[];combo=0;showQ()}
+function nameGate(){$('#pKt').innerHTML=`<div class="card"><h3>Test cuối Chặng 1</h3><p style="line-height:1.55;color:var(--mu)">Đạt từ <b>90%</b> trở lên, bạn nhận ngay <b>certificate hoàn thành Chặng 1</b> từ LEC. Nhập họ tên đầy đủ để bắt đầu nhé.</p>
+ <label for="cn" style="display:block;font-weight:700;margin:10px 0 6px">Họ và tên đầy đủ (in trên certificate)</label><input id="cn" placeholder="VD: Nguyễn Thu Hà" maxlength="40" style="width:100%;padding:13px 14px;border:2px solid var(--lav);border-radius:12px;font:600 17px inherit;font-family:inherit">
+ <p id="cer" style="color:#D23A3A;font-size:14px;min-height:1em;margin:8px 0"></p><div class="cta"><button class="btn" id="cgo">Bắt đầu làm bài</button></div></div>`;
+ const go=()=>{const n=$('#cn').value.trim().replace(/\s+/g,' ');if(n.split(' ').length<2||n.length<4){$('#cer').textContent='Bạn nhập họ và tên đầy đủ (ít nhất 2 chữ) để bắt đầu nhé.';$('#cn').focus();return}certName=n;st.set('e4b-cert-name',n);startTest()};
+ $('#cgo').onclick=go;$('#cn').onkeydown=e=>{if(e.key==='Enter')go()}}
 function showQ(){
   answered=false;const q=Q[qi],box=$('#pKt');let body='',ans='';
   if(q.t==='c')body=`<p class="qq">${q.q}</p>`;
@@ -147,12 +153,12 @@ function result(){
    <div class="sc">${retry?score+'/'+tot:pts.toString().replace('.',',')+'<small>/10</small>'}</div>
    ${retry?'':`<div class="stars">${[1,2,3].map(n=>`<i class="${n<=stars?'on':''}">★</i>`).join('')}</div>`}
    <p>${msg}${newBest?'<br><b class="nb">Kỷ lục mới của bạn!</b>':''}${!retry&&prev&&!newBest?'<br>Điểm cao nhất của bạn: '+(prev.pct/10).toString().replace('.',',')+'/10':''}</p>
-   ${retry?'':(pct>=85?`<div class="certbox ok"><b>🎓 Bạn đạt ${pct}% – đủ điều kiện nhận certificate!</b><span>Chúc mừng bạn đã hoàn thành Chặng 1 cùng Cô Lucy.</span><button class="btn" id="getcert">Nhận certificate</button></div>`:`<div class="certbox no"><b>Bạn ơi, hãy làm lại để nhận certificate từ LEC nhé!</b><span>Bạn đang đạt ${pct}%, cần từ 85% trở lên. Ôn lại các câu sai rồi thử lại, bạn làm được mà!</span></div>`)}
+   ${retry?'':(pct>=90?`<div class="certbox ok"><b>🎓 Bạn đạt ${pct}% – đủ điều kiện nhận certificate!</b><span>Chúc mừng bạn đã hoàn thành Chặng 1 cùng Cô Lucy.</span><button class="btn" id="getcert">Nhận certificate</button></div>`:`<div class="certbox no"><b>Bạn ơi, hãy làm lại để nhận certificate từ LEC nhé!</b><span>Bạn đang đạt ${pct}%, cần từ 90% trở lên. Ôn lại các câu sai rồi thử lại, bạn làm được mà!</span></div>`)}
    <div class="acts">${wrong.length?`<button class="btn" id="fixw">Làm lại ${wrong.length} câu sai</button>`:''}<button class="btn alt" id="again">Làm lại cả bài</button>
    ${pass||retry?`<button class="btn${wrong.length?' alt':''}" data-go="tro-choi">Chơi trò chơi ›</button>`:''}</div></div>
    <div class="card"><h3>Chấm bài · ${score} đúng, ${tot-score} sai</h3><ol class="mark">${log.map(x=>`<li class="${x.ok?'ok':'no'}"><span class="mk">${x.ok?'✓':'✗'}</span><span class="tx"><span class="ql">${esc(qLabel(x.q))}</span>${x.ok?`<span class="an">${esc(qRight(x.q))}</span>`:`<span class="an">${x.q.t==='w'?'Bạn gõ':'Bạn chọn'}: <s>${esc(strip(x.given||'—'))}</s> → Đáp án: <b>${esc(qRight(x.q))}</b></span>`}</span></li>`).join('')}</ol></div>`;
   $('#again').onclick=()=>{startTest();window.scrollTo({top:0})};
-  if($('#getcert'))$('#getcert').onclick=()=>window.LEC_CERT&&LEC_CERT.open({code:'C1',stage:'Chặng 1 · 90 ngày Nói Được',goal:'Đạt trình độ giao tiếp cơ bản: tự giới thiệu, hỏi đáp, xử lý tình huống hằng ngày',pct});
+  if($('#getcert'))$('#getcert').onclick=()=>window.LEC_CERT&&LEC_CERT.open({name:certName,code:'C1',stage:'Chặng 1 · 90 ngày Nói Được',goal:'Đạt trình độ giao tiếp cơ bản: tự giới thiệu, hỏi đáp, xử lý tình huống hằng ngày',pct});
   if(wrong.length)$('#fixw').onclick=()=>{startTest(shuf(wrong).map(q=>({...q,w:null})));window.scrollTo({top:0})};
   window.scrollTo({top:0});
 }
