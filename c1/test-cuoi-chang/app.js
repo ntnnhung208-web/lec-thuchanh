@@ -103,7 +103,7 @@ let Q=[],qi=0,score=0,answered=false,log=[],combo=0,retry=false;
 let certName=st.get('e4b-cert-name','');
 function startTest(qs){if(!qs&&!certName){return nameGate()}retry=!!qs;Q=qs||buildQs();qi=0;score=0;log=[];combo=0;showQ()}
 function nameGate(){$('#pKt').innerHTML=`<div class="card"><h3>Test cuối Chặng 1</h3><p style="line-height:1.55;color:var(--mu)">Đạt từ <b>90%</b> trở lên, bạn nhận ngay <b>certificate hoàn thành Chặng 1</b> từ LEC. Nhập họ tên đầy đủ để bắt đầu nhé.</p>
- <label for="cn" style="display:block;font-weight:700;margin:10px 0 6px">Họ và tên đầy đủ (in trên certificate)</label><input id="cn" placeholder="VD: Nguyễn Thu Hà" maxlength="40" style="width:100%;padding:13px 14px;border:2px solid var(--lav);border-radius:12px;font:600 17px inherit;font-family:inherit">
+ <label for="cn" style="display:block;font-weight:700;margin:10px 0 6px">Ghi chính xác họ tên thật của bạn (in trên certificate, không đổi được sau khi bắt đầu)</label><input id="cn" placeholder="VD: Nguyễn Thu Hà" maxlength="40" style="width:100%;padding:13px 14px;border:2px solid var(--lav);border-radius:12px;font:600 17px inherit;font-family:inherit">
  <p id="cer" style="color:#D23A3A;font-size:14px;min-height:1em;margin:8px 0"></p><div class="cta"><button class="btn" id="cgo">Bắt đầu làm bài</button></div></div>`;
  const go=()=>{const n=$('#cn').value.trim().replace(/\s+/g,' ');if(n.split(' ').length<2||n.length<4){$('#cer').textContent='Bạn nhập họ và tên đầy đủ (ít nhất 2 chữ) để bắt đầu nhé.';$('#cn').focus();return}certName=n;st.set('e4b-cert-name',n);startTest()};
  $('#cgo').onclick=go;$('#cn').onkeydown=e=>{if(e.key==='Enter')go()}}
