@@ -45,6 +45,22 @@ body.fs .player{margin-top:4px}
 body.fs .bar{padding-top:6px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 body.fs .stagewrap{padding:0 6px}
 body.fs .stage{border-radius:8px}
+body.pseudo{position:fixed;left:0;top:0;width:var(--W,100vw);height:var(--H,100vh);overflow:hidden;min-height:0}
+body.pseudo.rot{width:var(--H,100vh);height:var(--W,100vw);transform-origin:0 0;transform:translateX(var(--W,100vw)) rotate(90deg)}
+body.pseudo .zoom{display:none}
+body.pseudo .bar{flex-wrap:nowrap}
+body.pseudo .bar .btn{flex:none;max-width:none}
+body.pseudo .dots{order:0;width:auto}
+body.pseudo .top{padding:4px 12px}
+body.pseudo .btn{min-height:34px;padding:6px 14px;font-size:14px}
+body.pseudo .player{margin:2px auto 0;padding:3px 10px 3px 3px;width:min(100% - 24px,640px)}
+body.pseudo .pb{width:34px;height:34px}
+body.pseudo .pb.sm{width:30px;height:30px}
+body.pseudo .plab{font-size:12px}
+body.pseudo .bar{padding:4px 12px 6px;gap:8px}
+body.pseudo .dot{width:26px;height:26px;font-size:12px}
+body.pseudo .stagewrap{padding:4px 8px}
+
 .hot{position:absolute;border-radius:50%;cursor:pointer;padding:0}
 .hot::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:3px solid var(--sun);opacity:0;transition:opacity .2s}
 .hot:hover::after,.hot:focus-visible::after{opacity:1}
@@ -226,10 +242,14 @@ stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(Z-e.del
 let dg=null;stage.addEventListener('pointerdown',e=>{if(Z>1&&e.pointerType==='mouse'){dg={x:e.clientX,y:e.clientY,l:stage.scrollLeft,t:stage.scrollTop,m:0}}});
 window.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>4){dg.m=1;stage.classList.add('drag')}stage.scrollLeft=dg.l-dx;stage.scrollTop=dg.t-dy});
 window.addEventListener('pointerup',()=>{if(dg&&dg.m){const c=e=>{e.stopPropagation();e.preventDefault()};stage.addEventListener('click',c,{capture:true,once:true});setTimeout(()=>stage.removeEventListener('click',c,{capture:true}),50)}dg=null;stage.classList.remove('drag')});
-const root=document.documentElement,canFS=!!(root.requestFullscreen||root.webkitRequestFullscreen);
-function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains('fs')}
-function fsUI(){const on=isFS();document.body.classList.toggle('fs',on);fsB.textContent=on?'✕ Thoát':'⛶ Toàn màn hình'}
-fsB.onclick=()=>{try{if(canFS){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}}else{document.body.classList.toggle('fs');fsUI()}}catch(e){document.body.classList.toggle('fs');fsUI()}};
+const root=document.documentElement,touch=matchMedia('(pointer:coarse)').matches,canFS=!touch&&!!(root.requestFullscreen||root.webkitRequestFullscreen);
+let pseudo=false;
+function dims(){root.style.setProperty('--W',innerWidth+'px');root.style.setProperty('--H',innerHeight+'px');document.body.classList.toggle('rot',pseudo&&innerHeight>innerWidth)}
+addEventListener('resize',dims);addEventListener('orientationchange',()=>setTimeout(dims,300));dims();
+function isFS(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||pseudo}
+function fsUI(){const on=isFS();document.body.classList.toggle('fs',on);document.body.classList.toggle('pseudo',pseudo);dims();fsB.textContent=on?'✕ Thoát':'⛶ Toàn màn hình'}
+function togglePseudo(){pseudo=!pseudo;fsUI();scrollTo(0,0)}
+fsB.onclick=()=>{try{if(canFS){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(root.requestFullscreen||root.webkitRequestFullscreen).call(root)}}else togglePseudo()}catch(e){togglePseudo()}};
 document.addEventListener('fullscreenchange',fsUI);document.addEventListener('webkitfullscreenchange',fsUI);
 document.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')fsB.click();if(e.key==='+'||e.key==='=')setZ(Z+.5);if(e.key==='-')setZ(Z-.5);if(e.key==='0')setZ(1)});
 show(0);
