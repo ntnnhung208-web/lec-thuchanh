@@ -15,7 +15,7 @@ const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror
 /* ---------- build steps & DOM for each screen ---------- */
 function build(S,si){
   const steps=[];let h='';let id=0;const nid=()=>`e${si}_${id++}`;
-  const els=[];const pics=[];
+  const els=[];const pics=[];const grid=[];
   let lastByEn={};
   if((S.lay==='sec'||S.lay==='hero')&&!S.b.some(b=>b[0]==='big'))h+=`<div class="big"><div class="e">${esc(S.t)}</div><div class="v">${esc(S.k)}</div></div>`;
   for(const b of S.b){
@@ -27,6 +27,11 @@ function build(S,si){
     if(t==='list'){h+=`<ul class="lst it" id="${e}">${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;steps.push({on:[e]});continue}
     if(t==='note'){h+=`<div class="note it" id="${e}">${esc(b[1])}</div>`;steps.push({on:[e]});continue}
     if(t==='pat'){h+=`<div class="pat it" id="${e}">${esc(b[1])}<small>${esc(b[2])}</small></div>`;steps.push({on:[e]});continue}
+    if(t==='card'){
+      const o=b[5]||{};if(!grid.length)h+='%%GRID%%';
+      grid.push(`<div class="cardx it" id="${e}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${esc(b[3])}${b[4]?`<span class="ipa">${esc(b[4])}</span>`:''}</div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`);
+      steps.push({on:[e],pend:e,cd:['turn',o.t||4]});steps.push({rev:e,say:[b[3]]});lastByEn[b[3]]=e;continue}
+    if(t==='chips'){h+=`<div class="chips it" id="${e}"><span class="cl">${esc(b[1])}</span>${b[2].map(c=>`<button class="chip" data-say="${esc(c[0])}"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`;steps.push({on:[e]});continue}
     if(t==='turn'){
       const o=b[4]||{};const kind=o.kind||'';const secs=o.t||5;
       if(typeof o.pic==='string'){pics.push({e,k:o.pic,vi:b[2],en:b[3],secs});continue}
@@ -67,6 +72,7 @@ function build(S,si){
     const extra=[];pics.forEach(p=>{extra.push({on:[p.e],pend:p.e,cd:['turn',p.secs]});extra.push({swap:p.e,txt:p.en,sa:'sa'+si,say:[p.en]});extra.push({echo:p.e,say:[p.en],cd:['echo',3],noBadge:1})});
     steps.push(...extra);
   }
+  if(grid.length)h=h.replace('%%GRID%%',`<div class="grid" style="--n:${grid.length}">${grid.join('')}</div>`);
   const img=S.img&&!['sec'].includes(S.lay);
   const body=`<div class="body ${img?'wimg':''}"><div class="col">${h}</div>${img?PIC(S.img,'Ảnh minh họa'):''}</div>`;
   const html=`<div class="sc"><div class="hd"><span class="pill">${esc(S.k)}</span><span class="ttl">${esc(S.t)}</span></div>${body}</div><img class="logo" src="${D.logo}" alt="" onerror="this.remove()"><div class="ring" hidden><span class="lb"></span><span class="n"></span></div><div class="prog"></div>`;
@@ -128,6 +134,8 @@ function script(){
         h+=L('ĐẾN LƯỢT BẠN','w-turn',o.free?'học viên tự nói':'học viên nói trước · '+(o.t||5)+' giây',1);
         if(b[3])h+=lucy(o.multi?o.multi.join(' '):b[3])}
       else if(t==='echo'){h+=lucy(b[1]);h+=L('BẠN NÓI LẠI','w-echo','học viên nói lại · 3 giây',1)}
+      else if(t==='card'){const o=b[5]||{};h+=o.pic?L('Màn hình','w-sys','(hình: '+esc(b[2])+')',1):lucy(b[2][0].toUpperCase()+b[2].slice(1)+'.');h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói trước · '+(o.t||4)+' giây',1);h+=lucy(b[3])}
+      else if(t==='chips')h+=lucy(b[1]+' '+b[2].map(c=>c[0]).join(' · '));
       else if(t==='note')h+=lucy(b[1]);
       else if(t==='pat')h+=lucy(b[1]);
       else if(t==='ab'){h+=lucy(`${b[1]} – câu A: ${b[2][0]} – hay câu B: ${b[2][1]}?`);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên chọn · 5 giây',1);h+=lucy(`Đáp án ${'AB'[b[3]]}: ${b[2][b[3]]} ${b[4]}`)}
@@ -151,7 +159,7 @@ if(REC)document.body.classList.add('rec');
 nav();render();mode();window.addEventListener('hashchange',mode);
 $('#next').onclick=next;$('#prev').onclick=prev;
 $('#auto').onclick=()=>{auto=!auto;upd();if(auto){stop();step()}else stop()};
-stage.onclick=e=>{if(!e.target.closest('a'))next()};
+stage.onclick=e=>{const c=e.target.closest('[data-say]');if(c){stop();play(c.dataset.say,'f');return}if(!e.target.closest('a'))next()};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
 window.BG={go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say').join('+')),n:SC.length,ring,data:D};
 })();
