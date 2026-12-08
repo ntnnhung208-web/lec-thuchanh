@@ -83,7 +83,7 @@ const SC=D.screens.map(build);
 /* ---------- player ---------- */
 let si=0,k=0,auto=false,timer=null,run=0;
 const stage=$('#stage');
-function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.innerHTML=SC[si].html;$('#cnt').textContent=`${si+1} / ${SC.length}`;
+function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.innerHTML=SC[si].html;const cs=$('#cnt');if(cs.tagName==='SELECT'){if(!cs.options.length){cs.innerHTML=D.screens.map((S,i)=>`<option value="${i}">${i+1} / ${SC.length} · ${esc(S.k)} · ${esc(S.t)}</option>`).join('');cs.onchange=()=>{go(+cs.value,0);cs.blur()}}cs.value=si}else cs.textContent=`${si+1} / ${SC.length}`;
   stage.querySelector('.prog').style.width=((si+1)/SC.length*100)+'%';
   document.querySelectorAll('#nav button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
   for(let j=0;j<k;j++)apply(SC[si].steps[j],true);requestAnimationFrame(fit)}
