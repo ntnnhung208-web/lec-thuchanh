@@ -21,7 +21,7 @@ function build(S,si){
   for(const b of S.b){
     const t=b[0];
     if(t==='say'){continue}
-    if(t==='big'){h+=`<div class="big"><div class="e">${esc(b[1])}</div><div class="v">${esc(b[2])}</div></div>`;continue}
+    if(t==='big'){h+=`<div class="big"><div class="e">${esc(b[1])}</div>${b[3]?`<div class="ipa">${esc(b[3])}</div>`:''}<div class="v">${esc(b[2])}</div></div>`;continue}
     if(t==='legend'){h+=`<div class="legend"><div><span class="badge b-turn">ĐẾN LƯỢT BẠN</span> nhìn tiếng Việt / hình → bạn nói tiếng Anh trước</div><div><span class="badge b-echo">BẠN NÓI LẠI</span> cô nói một câu → bạn nói lại một câu</div><div><span class="badge b-ask">ĐÓNG VAI</span> người nước ngoài hỏi → bạn trả lời</div></div>`;continue}
     const e=nid();
     if(t==='list'){h+=`<ul class="lst it" id="${e}">${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;steps.push({on:[e]});continue}
