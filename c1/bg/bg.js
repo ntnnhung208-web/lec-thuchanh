@@ -14,7 +14,7 @@ const K=t=>String(t).split(' · ').map(p=>'<span class="nw">'+esc(p).replace(/\*
 const SEN=t=>{const parts=String(t).match(/[^.?!]+[.?!]+\s*|[^.?!]+$/g)||[t];return parts.length>1?parts.map(p=>p.trim().length<=30?'<span class="nw">'+esc(p.trim())+'</span>':esc(p.trim())).join(' '):esc(t)};
 const KS=t=>String(t).replace(/\*/g,'');
 const IP=t=>D.ipa&&D.ipa[t]?`<span class="ip">${esc(D.ipa[t])}</span>`:'';
-const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror="this.remove()">`:''}<div class="ph">${cap||''}</div></div>`;
+const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="ph">${cap||''}</div></div>`;
 
 /* ---------- build steps & DOM for each screen ---------- */
 function build(S,si){

@@ -407,3 +407,5 @@ ul.lst li{font-size:2.8cqw}
 .cardx .en,.cardx.long .en,.grid .cardx.long .en,.grid[style*="--n:6"] .cardx .en,.grid[style*="--n:6"] .cardx.long .en{white-space:normal;text-wrap:balance}
 .grid[style*="--n:6"] .cardx .pic{aspect-ratio:16/10}
 .lay-grp .grid[style*="--n:6"] .cardx .pic{aspect-ratio:2.2/1}
+.pic.noimg{display:none}
+.body.wimg:has(>.pic.noimg){grid-template-columns:1fr}
