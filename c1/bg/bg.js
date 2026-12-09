@@ -35,7 +35,7 @@ function build(S,si){
     if(t==='pat'){h+=`<div class="pat it" id="${e}">${K(b[1])}${b[3]?`<span class="ipa">${esc(b[3])}</span>`:''}<small>${K(b[2])}</small></div>`;steps.push({on:[e]});continue}
     if(t==='card'){
       const o=b[5]||{};if(!grid.length)h+='%%GRID%%';
-      grid.push(`<div class="cardx it${b[3].length>11?' long':''}" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${HL(b[3])}${IP(b[3])}</div><div class="echo" hidden><span class="badge b-echo">NÓI LẠI</span></div></div>`);
+      grid.push(`<div class="cardx it${b[3].length>18?' long xlong':b[3].length>11?' long':''}" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${HL(b[3])}${IP(b[3])}</div><div class="echo" hidden><span class="badge b-echo">NÓI LẠI</span></div></div>`);
       steps.push({on:[e],pend:e,cd:['turn',o.t||4]});steps.push({rev:e,say:[b[3]]});lastByEn[b[3]]=e;continue}
     if(t==='chips'){h+=`<div class="chips it" id="${e}"><span class="cl">${esc(b[1])}</span>${b[2].map(c=>`<button class="chip" data-say="${esc(c[0])}"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`;steps.push({on:[e]});continue}
     if(t==='turn'){

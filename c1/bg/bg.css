@@ -395,3 +395,4 @@ ul.lst li{font-size:2.8cqw}
 .note .nw{white-space:normal}
 .pic img{animation:picin .25s ease-out}
 @keyframes picin{from{opacity:0}to{opacity:1}}
+.cardx.xlong .en,.grid .cardx.xlong .en{white-space:normal;font-size:2cqw;text-wrap:balance}
