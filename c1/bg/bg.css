@@ -409,3 +409,35 @@ ul.lst li{font-size:2.8cqw}
 .lay-grp .grid[style*="--n:6"] .cardx .pic{aspect-ratio:2.2/1}
 .pic.noimg{display:none}
 .body.wimg:has(>.pic.noimg){grid-template-columns:1fr}
+/* v10: điện thoại dọc – khung dọc, chữ to, 1 cột */
+@media (max-width:760px) and (orientation:portrait){
+ .stage{aspect-ratio:auto;height:calc(100svh - 250px);min-height:540px}
+ .sc{container-type:inline-size;width:56.25%;height:56.25%;transform:scale(1.7778);transform-origin:0 0;inset:0 auto auto 0}
+ .body.wimg{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr);gap:2.4cqw}
+ .body.wimg>.pic{order:-1;width:78%;justify-self:center;aspect-ratio:3/2}
+ .grid,.grid[style*="--n"]{grid-template-columns:repeat(2,1fr)!important}
+ .ab .opts{grid-template-columns:1fr}
+ .lay-list .col:has(.turn:nth-of-type(5)){grid-template-columns:1fr}
+ .lay-list .col:has(.turn:nth-of-type(5)) .turn{padding-right:1.3cqw}
+ .hd .ttl{font-size:4.6cqw}.hd .pill{font-size:2.8cqw;padding:.8cqw 2cqw}
+ .top h1{font-size:18px}
+ .cardx .pic,.cardx .pic.noimg,.grid[style*="--n:6"] .cardx .pic{aspect-ratio:2/1}
+ .lay-grp .cardx .cv,.grid .cardx .cv{font-size:3.6cqw!important}
+ .lay-grp .cardx .en,.grid .cardx .en,.grid .cardx.long .en{font-size:4.4cqw!important}
+ .cardx .en .ipa,.cardx .en .ip{font-size:2.8cqw!important}
+ .cardx .badge{font-size:2.4cqw}
+ .lay-grp .note{font-size:3.6cqw}
+ .turn .vi,.lay-list .turn .vi,.lay-sentp .turn .vi,.lay-ex1 .turn .vi{font-size:4cqw!important}
+ .turn .en,.lay-list .turn .en,.lay-sentp .turn .en,.lay-ex1 .turn .en{font-size:5.6cqw!important}
+ .turn .ipa,.turn .en .ipa{font-size:3.2cqw!important}
+ .bub .en,.lay-dlg .bub .en,.lay-dub .bub .en{font-size:5cqw!important}
+ .bub .vi,.bub .ipa{font-size:3.2cqw!important}
+ .pat,.lay-pat .pat{font-size:6cqw!important}.pat small{font-size:3.6cqw!important}
+ .note,.lay-pat .note{font-size:4cqw!important}
+ .chip b{font-size:4.4cqw!important}.chip small,.chips .cl{font-size:3cqw!important}
+ .list li,.lay-list li{font-size:4.6cqw!important}
+ .frame div{font-size:6cqw!important}
+ .top{flex-direction:column;align-items:flex-start;gap:8px}
+}
+.cardx .pic.noimg{display:block;aspect-ratio:3/2}
+.cardx .pic.noimg .ph{display:none}
