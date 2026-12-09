@@ -149,7 +149,7 @@ function script(){
       else if(t==='order'){h+=L('Màn hình','w-sys','(chữ bị đảo: '+esc(scramble(b[1]).join(' / '))+')',1);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên xếp & nói · 7 giây',1);h+=lucy(b[1])}
       else if(t==='ask')h+=L(roleName(b[1]),'w-sys','(em chèn giọng): '+esc(b[2]),1);
       else if(t==='line')h+=L('Cô Lucy','w-lucy',`<em>${esc(roleName(b[1]))}:</em> ${esc(b[2])}`);
-      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên tự lồng tiếng Lan (chữ ẩn): '+esc(b[2])+' (chị không đọc câu này)',1)}
+      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên tự lồng tiếng (chữ ẩn): '+esc(b[2])+' (chị không đọc câu này)',1)}
       else if(t==='listen')h+=L('Hội thoại','w-sys','(chị dừng 2 giây, em chèn hội thoại vào đây)',1);
       else if(t==='frame')h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên dừng video và nói · '+esc(b[1].join(' · ')),1);
     }
