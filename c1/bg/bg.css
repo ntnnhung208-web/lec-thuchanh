@@ -369,3 +369,19 @@ body.fs select.sel{background-color:#2A1C3E;color:#E9DDFB;border-color:#3A2A52;p
 .bub .en.hid,.bub .vi.hid{color:transparent;background:#FBE9DC;border-radius:.6cqw}
 .bub .en.hid .ip{color:transparent}
 .bub .vi.hid{margin-top:.6cqw;width:70%}
+/* ===== v7: xuống dòng cân đối ===== */
+.stage .ttl,.stage .big .e,.stage .big .v,.stage li,.stage .note,.stage .pat,.stage .turn .en,.stage .turn .vi,.stage .bub .en,.stage .bub .vi,.stage .cardx .en,.stage .ab .q,.stage .ab .o,.stage .ord .en,.stage .frame div,.stage .q3 .qq{text-wrap:balance}
+.linkbtn{margin-top:1.6cqw}
+ul.lst li{padding-block:.2cqw}
+.nw{white-space:nowrap}
+.stage .turn .en,.stage .bub .en,.stage .cardx .en,.stage .ord .en,.stage li{text-wrap:pretty}
+ul.lst li{font-size:2.8cqw}
+.lay-pic .turn .en{font-size:4.6cqw}
+.cardx.long .en{font-size:2.2cqw;white-space:nowrap}
+.cardx.long .en .ip{white-space:normal}
+.grid[style*="--n:6"] .cardx.long .en{font-size:1.9cqw}
+.grid[style*="--n:6"] .cardx .pic{aspect-ratio:2.8/1}
+.grid[style*="--n:6"] .cardx .en,.grid[style*="--n:6"] .cardx.long .en{font-size:1.85cqw;white-space:nowrap}
+.grid[style*="--n:6"] .cardx .cv{font-size:1.7cqw}
+.grid.g-long .cardx .en{font-size:2.2cqw}
+.grid.g-long[style*="--n:6"] .cardx .en{font-size:1.85cqw}
