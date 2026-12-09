@@ -393,3 +393,5 @@ ul.lst li{font-size:2.8cqw}
 .lay-ex1 .turn .en .ipa,.lay-ex1 .turn .ipa{font-size:2.6cqw}
 .frame .ipa{display:block;font-size:.5em;font-weight:500;color:#7B3FB0;margin-top:.2cqw}
 .note .nw{white-space:normal}
+.pic img{animation:picin .25s ease-out}
+@keyframes picin{from{opacity:0}to{opacity:1}}

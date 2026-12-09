@@ -85,6 +85,8 @@ function build(S,si){
   return {html,steps};
 }
 const SC=D.screens.map(build);
+/* tải trước toàn bộ ảnh của bài để chuyển màn không bị trễ */
+const PRE={};[...new Set(D.screens.map(S=>S.img).filter(Boolean))].forEach((k,i)=>{const im=new Image();im.decoding='async';if(i>3)im.loading='eager';im.src='img/'+k+'.jpg';PRE[k]=im;im.decode&&im.decode().catch(()=>{})});
 
 /* ---------- player ---------- */
 let si=0,k=0,auto=false,timer=null,run=0;
