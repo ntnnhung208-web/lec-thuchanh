@@ -59,7 +59,7 @@ function build(S,si){
       const r=b[1];h+=`<div class="say it ${r}" id="${e}" data-en="${esc(b[2])}" data-v="${roleV(r)}"><div class="av ${r}">${esc(roleName(r))}</div><div class="bub"><div class="en">${esc(b[2])}${IP(b[2])}</div><div class="vi">${esc(b[3])}</div></div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`;
       steps.push({on:[e],cur:e,say:[b[2]],v:roleV(r)});lastByEn[b[2]]=e;continue}
     if(t==='dub'){
-      h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}${IP(b[1])}</div><div class="vi">${esc(b[2])}</div></div></div>`;
+      h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}${IP(b[1])}</div><div class="vi hid">${esc(b[2])}</div></div></div>`;
       steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e});continue}
     if(t==='q3'){
       h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
@@ -103,11 +103,11 @@ function apply(st,silent){
   if(st.rev){const e=el(st.rev);e.querySelector('.en').classList.remove('hid');e.classList.add('done')}
   if(st.ans){el(st.ans).classList.add('ans')}
   if(st.ordrev){el(st.ordrev).querySelector('.en').style.visibility='visible'}
-  if(st.dubrev){el(st.dubrev).querySelector('.en').classList.remove('hid')}
+  if(st.dubrev){el(st.dubrev).querySelectorAll('.hid').forEach(x=>x.classList.remove('hid'))}
   if(st.swap){el(st.swap).classList.add('done');const a=el(st.sa);if(a)a.textContent=st.txt}
   if(st.echo&&!st.noBadge){const x=el(st.echo).querySelector('.echo');if(x)x.hidden=false}
 }
-function stop(){run++;clearInterval(timer);au.pause();ring(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility=''}
+function stop(){run++;clearInterval(timer);au.pause();ring(null);cdi(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility=''}
 async function step(){
   const my=++run;const st=SC[si].steps[k];
   if(!st){ if(si<SC.length-1){si++;k=0;render();if(auto)setTimeout(()=>{if(my===run-0||auto)step()},700)} else {auto=false;upd()} return }
@@ -117,7 +117,8 @@ async function step(){
   if(st.cd){await countdown(st.cd[0],st.cd[1],my);if(my!==run)return}
   if(auto&&my===run)setTimeout(()=>{if(my===run&&auto)step()},450);
 }
-function countdown(kind,n,my){return new Promise(r=>{let c=n;ring(kind,c);clearInterval(timer);timer=setInterval(()=>{if(my!==run){clearInterval(timer);return r()}c--;if(c<=0){clearInterval(timer);ring(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='';r()}else ring(kind,c)},1000)})}
+function cdi(kind,c){stage.querySelectorAll('.cdi').forEach(x=>x.remove());if(!kind)return;const t=stage.querySelector('.say.cur .bub, .pend');if(!t||kind!=='turn')return;const b=document.createElement('span');b.className='cdi';b.innerHTML=`<b>${c}</b> ĐẾN LƯỢT BẠN`;t.prepend(b)}
+function countdown(kind,n,my){return new Promise(r=>{let c=n;ring(kind,c);cdi(kind,c);clearInterval(timer);timer=setInterval(()=>{if(my!==run){clearInterval(timer);return r()}c--;if(c<=0){clearInterval(timer);ring(null);cdi(null);const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='';r()}else{ring(kind,c);cdi(kind,c)}},1000)})}
 function next(){stop();step()}
 function prev(){stop();if(k>0){k=Math.max(0,k-1);render()}else if(si>0){si--;k=SC[si].steps.length;render()}}
 function go(s,kk){stop();si=s;k=0;render();if(kk){kk=Math.min(kk,SC[si].steps.length);for(let j=0;j<kk;j++){k++;apply(SC[si].steps[j],true)}}}
@@ -147,7 +148,7 @@ function script(){
       else if(t==='order'){h+=L('Màn hình','w-sys','(chữ bị đảo: '+esc(scramble(b[1]).join(' / '))+')',1);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên xếp & nói · 7 giây',1);h+=lucy(b[1])}
       else if(t==='ask')h+=L(roleName(b[1]),'w-sys','(em chèn giọng): '+esc(b[2]),1);
       else if(t==='line')h+=L('Cô Lucy','w-lucy',`<em>${esc(roleName(b[1]))}:</em> ${esc(b[2])}`);
-      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói thay Lan: '+esc(b[2])+' (chị không đọc câu này)',1)}
+      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên tự lồng tiếng Lan (chữ ẩn): '+esc(b[2])+' (chị không đọc câu này)',1)}
       else if(t==='listen')h+=L('Hội thoại','w-sys','(chị dừng 2 giây, em chèn hội thoại vào đây)',1);
       else if(t==='frame')h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên dừng video và nói · '+esc(b[1].join(' · ')),1);
     }
@@ -176,5 +177,5 @@ $('#fs').onclick=fsToggle;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs'))fsToggle()});
 window.addEventListener('resize',()=>setTimeout(fit,50));
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}});
-window.BG={go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say').join('+')),n:SC.length,ring,data:D};
+window.BG={cdi,go,steps:i=>SC[i].steps.map(s=>Object.keys(s).filter(x=>x!=='say').join('+')),n:SC.length,ring,data:D};
 })();

@@ -358,3 +358,14 @@ body.fs select.sel{background-color:#2A1C3E;color:#E9DDFB;border-color:#3A2A52;p
 .pat .key{color:#FFC48F}
 .note .key{color:#5D0390}
 .cardx .en .key{color:#E8782C}
+.cdi{display:inline-flex;align-items:center;gap:.7cqw;background:#E8782C;color:#fff;font-weight:800;font-size:1.6cqw;letter-spacing:.05em;border-radius:99px;padding:.35cqw 1.2cqw .35cqw .4cqw;margin:0 0 .6cqw;animation:pul 1s infinite}
+.cdi b{display:inline-flex;align-items:center;justify-content:center;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#fff;color:#E8782C;font-size:1.6cqw}
+.bub .cdi{display:flex;width:max-content}
+.turn .cdi,.cardx .cdi,.ord .cdi{grid-column:1/-1;width:max-content}
+.cardx .cdi{position:absolute;left:.7cqw;top:.7cqw;margin:0;z-index:2}
+@keyframes pul{50%{box-shadow:0 0 0 .6cqw #E8782C33}}
+.bub .vi.hid{color:transparent;background:repeating-linear-gradient(90deg,#E8782C22 0 1cqw,transparent 1cqw 1.4cqw);border-radius:.3cqw}
+.lay-dub .say.A .bub{min-width:40cqw;min-height:7cqw}
+.bub .en.hid,.bub .vi.hid{color:transparent;background:#FBE9DC;border-radius:.6cqw}
+.bub .en.hid .ip{color:transparent}
+.bub .vi.hid{margin-top:.6cqw;width:70%}
