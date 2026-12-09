@@ -441,3 +441,8 @@ ul.lst li{font-size:2.8cqw}
 }
 .cardx .pic.noimg{display:block;aspect-ratio:3/2}
 .cardx .pic.noimg .ph{display:none}
+
+.listen[data-say]{cursor:pointer;background:#fff;border:.25cqw solid #E8DDF3;border-radius:99px;padding:.6cqw 1.8cqw .6cqw .7cqw;width:fit-content;box-shadow:0 .3cqw 1cqw rgba(93,3,144,.12)}
+.listen[data-say]:hover{border-color:#F07B1E}
+.listen .lplay{display:inline-grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#F07B1E;color:#fff;font-size:.8em}
+.listen.playing .lplay{background:#5D0390}

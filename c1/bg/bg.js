@@ -66,7 +66,7 @@ function build(S,si){
     if(t==='q3'){
       h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
       steps.push({on:[e]});els.q3=e;continue}
-    if(t==='listen'){h+=`<div class="listen it" id="${e}"><div class="wave"><i></i><i></i><i></i><i></i></div>Nghe hội thoại…</div>`;steps.push({on:[e],say:['dialog']});continue}
+    if(t==='listen'){h+=`<div class="listen it" id="${e}" data-say="dialog" title="Bấm để nghe"><span class="lplay">▶</span><div class="wave"><i></i><i></i><i></i><i></i></div>Bấm nghe hội thoại</div>`;steps.push({on:[e],say:['dialog']});continue}
     if(t==='reveal'){steps.push({ans:els.q3});continue}
     if(t==='frame'){h+=`<div class="frame it" id="${e}">${b[1].map(x=>`<div>${esc(x)}${D.ipa&&D.ipa[x]?`<span class="ipa">${esc(D.ipa[x])}</span>`:''}</div>`).join('')}</div>`;steps.push({on:[e],cd:['turn',20]});continue}
     if(t==='link'){h+=`<a class="linkbtn it" id="${e}" href="${esc(D.practice)}">Làm bài tập thực hành →</a>`;steps.push({on:[e]});continue}
@@ -170,7 +170,7 @@ if(REC)document.body.classList.add('rec');
 nav();render();mode();window.addEventListener('hashchange',mode);
 $('#next').onclick=next;$('#prev').onclick=prev;
 if($('#auto'))$('#auto').onclick=()=>{auto=!auto;upd();if(auto){stop();step()}else stop()};
-stage.onclick=e=>{const c=e.target.closest('[data-say]');if(c){stop();play(c.dataset.say,'f');return}
+stage.onclick=e=>{const c=e.target.closest('[data-say]');if(c){if(c.dataset.say==='dialog'&&!au.paused&&/dialog\.mp3/.test(au.src)){stop();au.pause();c.classList.remove('playing');return}stop();document.querySelectorAll('.listen.playing').forEach(x=>x.classList.remove('playing'));c.classList.add('playing');play(c.dataset.say,'f').then(()=>c.classList.remove('playing'));return}
   const x=e.target.closest('[data-en]');if(x&&shown(x)){stop();x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),600);(async()=>{const my=run;for(const t of x.dataset.en.split('|')){if(my!==run)return;await play(t,x.dataset.v||'f')}})();return}
   if(!e.target.closest('a'))next()};
 function shown(x){if(!x.classList.contains('on')||!x.dataset.en)return false;if(x.querySelector('.en.hid'))return false;if(x.classList.contains('ab')&&!x.classList.contains('ans'))return false;if(x.classList.contains('ord')&&x.querySelector('.en').style.visibility!=='visible')return false;return true}
