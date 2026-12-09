@@ -60,7 +60,7 @@ function build(S,si){
       steps.push({on:[e],cur:e,say:[b[2]],v:roleV(r)});lastByEn[b[2]]=e;continue}
     if(t==='dub'){
       h+=`<div class="say it A" id="${e}" data-en="${esc(b[1])}" data-v="f"><div class="av A">BẠN</div><div class="bub"><div class="en hid">${esc(b[1])}${IP(b[1])}</div><div class="vi">${esc(b[2])}</div></div></div>`;
-      steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e,say:[b[1]],v:'f'});continue}
+      steps.push({on:[e],cur:e,cd:['turn',6]});steps.push({dubrev:e});continue}
     if(t==='q3'){
       h+=`<div class="q3 it" id="${e}">${b[1].map((q,i)=>`<div><div class="qq">${i+1}. ${esc(q[0])}</div><div class="oo">${q[1].map((o,j)=>`<span class="${j===q[2]?'ok':''}">${String.fromCharCode(97+j)}. ${esc(o)}</span>`).join('')}</div></div>`).join('')}</div>`;
       steps.push({on:[e]});els.q3=e;continue}
@@ -147,7 +147,7 @@ function script(){
       else if(t==='order'){h+=L('Màn hình','w-sys','(chữ bị đảo: '+esc(scramble(b[1]).join(' / '))+')',1);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên xếp & nói · 7 giây',1);h+=lucy(b[1])}
       else if(t==='ask')h+=L(roleName(b[1]),'w-sys','(em chèn giọng): '+esc(b[2]),1);
       else if(t==='line')h+=L('Cô Lucy','w-lucy',`<em>${esc(roleName(b[1]))}:</em> ${esc(b[2])}`);
-      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói thay Lan: '+esc(b[2]),1);h+=lucy(b[1])}
+      else if(t==='dub'){h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói thay Lan: '+esc(b[2])+' (chị không đọc câu này)',1)}
       else if(t==='listen')h+=L('Hội thoại','w-sys','(chị dừng 2 giây, em chèn hội thoại vào đây)',1);
       else if(t==='frame')h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên dừng video và nói · '+esc(b[1].join(' · ')),1);
     }
