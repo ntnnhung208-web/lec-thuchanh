@@ -69,7 +69,7 @@ function build(S,si){
     if(t==='listen'){h+=`<div class="listen it" id="${e}" data-say="dialog" title="Bấm để nghe"><span class="lplay">▶</span><div class="wave"><i></i><i></i><i></i><i></i></div>Bấm nghe hội thoại</div>`;steps.push({on:[e],say:['dialog']});continue}
     if(t==='reveal'){steps.push({ans:els.q3});continue}
     if(t==='frame'){h+=`<div class="frame it" id="${e}">${b[1].map(x=>`<div>${esc(x)}${D.ipa&&D.ipa[x]?`<span class="ipa">${esc(D.ipa[x])}</span>`:''}</div>`).join('')}</div>`;steps.push({on:[e],cd:['turn',20]});continue}
-    if(t==='link'){h+=`<a class="linkbtn it" id="${e}" href="${esc(D.practice)}">Làm bài tập thực hành →</a>`;steps.push({on:[e]});continue}
+    if(t==='link'){h+=`<a class="linkbtn it" id="${e}" href="${esc(D.practice)}">Làm bài tập trên web thực hành →</a>`;steps.push({on:[e]});continue}
   }
   // swap grid (thay từ nhanh)
   if(pics.length){
