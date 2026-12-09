@@ -354,3 +354,7 @@ body.fs select.sel{background-color:#2A1C3E;color:#E9DDFB;border-color:#3A2A52;p
 .grid[style*="--n:6"] .cardx .cv{font-size:2cqw}
 .grid[style*="--n:6"] .cardx .en .ip{font-size:.6em}
 .grid[style*="--n:6"]{gap:1.6cqw}
+.key{color:#E8782C;font-weight:800}
+.pat .key{color:#FFC48F}
+.note .key{color:#5D0390}
+.cardx .en .key{color:#E8782C}

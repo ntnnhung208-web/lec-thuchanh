@@ -10,11 +10,14 @@ function play(t,v){return new Promise(r=>{if(REC)return r();const s=t==='dialog'
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=(i*7+3)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function scramble(en){const w=en.replace(/[.?!]$/,'').split(' ');let o=sh(w);if(o.join(' ')===w.join(' '))o=w.slice().reverse();return o}
 const roleName=k=>(D.roles[k]||[k])[0], roleV=k=>(D.roles[k]||[0,'f'])[1];
+const K=t=>esc(t).replace(/\*([^*]+)\*/g,'<b class="key">$1</b>');
+const KS=t=>String(t).replace(/\*/g,'');
 const IP=t=>D.ipa&&D.ipa[t]?`<span class="ip">${esc(D.ipa[t])}</span>`:'';
 const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror="this.remove()">`:''}<div class="ph">${cap||''}</div></div>`;
 
 /* ---------- build steps & DOM for each screen ---------- */
 function build(S,si){
+  const HL=t=>{let x=esc(t);if(S.hl)x=x.replace(new RegExp(S.hl,'g'),m=>'<b class="key">'+m+'</b>');return x};
   const steps=[];let h='';let id=0;const nid=()=>`e${si}_${id++}`;
   const els=[];const pics=[];const grid=[];
   let lastByEn={};
@@ -26,11 +29,11 @@ function build(S,si){
     if(t==='legend'){h+=`<div class="legend"><div><span class="badge b-turn">ĐẾN LƯỢT BẠN</span> nhìn tiếng Việt / hình → bạn nói tiếng Anh trước</div><div><span class="badge b-echo">BẠN NÓI LẠI</span> cô nói một câu → bạn nói lại một câu</div><div><span class="badge b-ask">ĐÓNG VAI</span> người nước ngoài hỏi → bạn trả lời</div></div>`;continue}
     const e=nid();
     if(t==='list'){h+=`<ul class="lst it" id="${e}">${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;steps.push({on:[e]});continue}
-    if(t==='note'){h+=`<div class="note it" id="${e}">${esc(b[1])}</div>`;steps.push({on:[e]});continue}
-    if(t==='pat'){h+=`<div class="pat it" id="${e}">${esc(b[1])}<small>${esc(b[2])}</small></div>`;steps.push({on:[e]});continue}
+    if(t==='note'){h+=`<div class="note it" id="${e}">${K(b[1])}</div>`;steps.push({on:[e]});continue}
+    if(t==='pat'){h+=`<div class="pat it" id="${e}">${K(b[1])}<small>${K(b[2])}</small></div>`;steps.push({on:[e]});continue}
     if(t==='card'){
       const o=b[5]||{};if(!grid.length)h+='%%GRID%%';
-      grid.push(`<div class="cardx it" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${esc(b[3])}${IP(b[3])}</div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`);
+      grid.push(`<div class="cardx it" id="${e}" data-en="${esc(b[3])}">${PIC(b[1],'')}<div class="cv">${esc(b[2])}</div><div class="en hid">${HL(b[3])}${IP(b[3])}</div><div class="echo" hidden><span class="badge b-echo">↻</span></div></div>`);
       steps.push({on:[e],pend:e,cd:['turn',o.t||4]});steps.push({rev:e,say:[b[3]]});lastByEn[b[3]]=e;continue}
     if(t==='chips'){h+=`<div class="chips it" id="${e}"><span class="cl">${esc(b[1])}</span>${b[2].map(c=>`<button class="chip" data-say="${esc(c[0])}"><b>${esc(c[0])}</b><small>${esc(c[1])}</small></button>`).join('')}</div>`;steps.push({on:[e]});continue}
     if(t==='turn'){
@@ -138,8 +141,8 @@ function script(){
       else if(t==='echo'){h+=lucy(b[1]);h+=L('BẠN NÓI LẠI','w-echo','học viên nói lại · 3 giây',1)}
       else if(t==='card'){const o=b[5]||{};h+=o.pic?L('Màn hình','w-sys','(hình: '+esc(b[2])+')',1):lucy(b[2][0].toUpperCase()+b[2].slice(1)+'.');h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên nói trước · '+(o.t||4)+' giây',1);h+=lucy(b[3])}
       else if(t==='chips')h+=lucy(b[1]+' '+b[2].map(c=>c[0]).join(' · '));
-      else if(t==='note')h+=lucy(b[1]);
-      else if(t==='pat')h+=lucy(b[1]);
+      else if(t==='note')h+=lucy(KS(b[1]));
+      else if(t==='pat')h+=lucy(KS(b[1]));
       else if(t==='ab'){h+=lucy(`${b[1]} – câu A: ${b[2][0]} – hay câu B: ${b[2][1]}?`);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên chọn · 5 giây',1);h+=lucy(`Đáp án ${'AB'[b[3]]}: ${b[2][b[3]]} ${b[4]}`)}
       else if(t==='order'){h+=L('Màn hình','w-sys','(chữ bị đảo: '+esc(scramble(b[1]).join(' / '))+')',1);h+=L('ĐẾN LƯỢT BẠN','w-turn','học viên xếp & nói · 7 giây',1);h+=lucy(b[1])}
       else if(t==='ask')h+=L(roleName(b[1]),'w-sys','(em chèn giọng): '+esc(b[2]),1);
