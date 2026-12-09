@@ -169,7 +169,15 @@ function mode(){const sc=location.hash==='#kich-ban';$('#script').hidden=!sc;$('
 if(REC)document.body.classList.add('rec');
 nav();render();mode();window.addEventListener('hashchange',mode);
 $('#next').onclick=next;$('#prev').onclick=prev;
-if($('#auto'))$('#auto').onclick=()=>{auto=!auto;upd();if(auto){stop();step()}else stop()};
+if($('#auto'))$('#auto').onclick=()=>{auto=!auto;upd();if(auto){stop();D.static?sauto():step()}else stop()};
+const zz=ms=>new Promise(r=>setTimeout(r,ms));
+async function sauto(){const my=run;const alive=()=>my===run&&auto;
+  while(alive()){const els=[...stage.querySelectorAll('[data-en]')].filter(x=>x.offsetParent&&shown(x));const lst=stage.querySelector('.listen[data-say]');const hasSay=!!stage.querySelector('.say[data-en]');
+    if(els.length&&(hasSay||!lst||!lst.offsetParent)){for(const x of els){if(!alive())break;x.classList.add('flash');for(const t of x.dataset.en.split('|')){if(!alive())break;await play(t,x.dataset.v||'f')}x.classList.remove('flash');await zz(500)}}
+    else{const l=lst;if(l&&l.offsetParent){l.classList.add('playing');await play('dialog');l.classList.remove('playing')}else await zz(2500)}
+    if(!alive())break;await zz(900);if(!alive())break;
+    if(si<SC.length-1){si++;k=0;render();await zz(500)}else{auto=false;upd();break}}
+  if(my!==run){auto=false;upd()}}
 stage.onclick=e=>{const c=e.target.closest('[data-say]');if(c){if(c.dataset.say==='dialog'&&!au.paused&&/dialog\.mp3/.test(au.src)){stop();au.pause();c.classList.remove('playing');return}stop();document.querySelectorAll('.listen.playing').forEach(x=>x.classList.remove('playing'));c.classList.add('playing');play(c.dataset.say,'f').then(()=>c.classList.remove('playing'));return}
   const x=e.target.closest('[data-en]');if(x&&shown(x)){stop();x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),600);(async()=>{const my=run;for(const t of x.dataset.en.split('|')){if(my!==run)return;await play(t,x.dataset.v||'f')}})();return}
   if(!e.target.closest('a'))next()};
