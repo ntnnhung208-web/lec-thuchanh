@@ -385,3 +385,11 @@ ul.lst li{font-size:2.8cqw}
 .grid[style*="--n:6"] .cardx .cv{font-size:1.7cqw}
 .grid.g-long .cardx .en{font-size:2.2cqw}
 .grid.g-long[style*="--n:6"] .cardx .en{font-size:1.85cqw}
+/* v8: bài 1–12 dạng hiện sẵn */
+.pat .ipa{display:block;font-size:.5em;font-weight:500;color:#E9D7FF;margin-top:.4cqw;font-family:inherit}
+.lay-ex1 .col{justify-content:center}
+.lay-ex1 .turn{padding:2.4cqw 3cqw}
+.lay-ex1 .turn .vi{font-size:3.6cqw}.lay-ex1 .turn .en{font-size:6cqw;line-height:1.2}
+.lay-ex1 .turn .en .ipa,.lay-ex1 .turn .ipa{font-size:2.6cqw}
+.frame .ipa{display:block;font-size:.5em;font-weight:500;color:#7B3FB0;margin-top:.2cqw}
+.note .nw{white-space:normal}
