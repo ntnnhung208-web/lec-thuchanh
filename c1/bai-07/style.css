@@ -198,3 +198,5 @@ ol.mark .an{font-size:14px;color:var(--mu)}ol.mark .an b{color:var(--ink)}
 .kwq b{color:var(--pu);font-size:17px}
 .kwq .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .kwq .opts button{text-align:center;font:700 17px var(--serif);color:var(--ink)}
+
+.lad .limg{width:100%;aspect-ratio:3/2;max-height:220px;object-fit:cover;border-radius:12px;display:block}

@@ -22,7 +22,7 @@ function tone(ok){try{const C=window.AudioContext||window.webkitAudioContext;if(
 /* ---------- Ôn bài ---------- */
 function renderReview(){
   const row=(en,vi)=>`<div class="row"><button class="play" data-say="${esc(plain(en))}" aria-label="Nghe">${PLAY}</button><div class="tx"><div class="en">${hi(en)}</div><div class="vi">${esc(vi)}</div></div></div>`;
-  let h=`<div class="card"><h3>Từ vựng · từ → cụm từ → câu</h3><div class="rows">${D.vocab.map(([w,ipa,m],i)=>{const L=D.ladder[i];return `<div class="lad"><button class="lw" data-say="${esc(w)}"><span class="play">${PLAY}</span><b>${esc(w)}</b><span class="ipa">${esc(ipa)}</span><span class="m">${esc(m)}</span></button>
+  let h=`<div class="card"><h3>Từ vựng · từ → cụm từ → câu</h3><div class="rows">${D.vocab.map(([w,ipa,m],i)=>{const L=D.ladder[i];return `<div class="lad">${D.vimg&&D.vimg[i]?`<img class="limg" src="${D.vimg[i]}" alt="" loading="lazy" onerror="this.remove()">`:''}<button class="lw" data-say="${esc(w)}"><span class="play">${PLAY}</span><b>${esc(w)}</b><span class="ipa">${esc(ipa)}</span><span class="m">${esc(m)}</span></button>
    <div class="row"><button class="play" data-say="${esc(L[1])}" aria-label="Nghe">${PLAY}</button><div class="tx"><div class="en">${esc(L[1])}</div><div class="vi">${esc(L[0])}</div></div></div>
    <div class="row"><button class="play" data-say="${esc(plain(L[3]))}" aria-label="Nghe">${PLAY}</button><div class="tx"><div class="en">${hi(L[3])}</div><div class="vi">${esc(L[2])}</div></div></div></div>`}).join('')}</div></div>`;
   h+=`<div class="card"><h3>Cụm từ hay dùng</h3><div class="rows">${D.phrases.map(p=>row(p[0],p[1])).join('')}</div></div>`;
