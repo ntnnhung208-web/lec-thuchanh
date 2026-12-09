@@ -396,3 +396,10 @@ ul.lst li{font-size:2.8cqw}
 .pic img{animation:picin .25s ease-out}
 @keyframes picin{from{opacity:0}to{opacity:1}}
 .cardx.xlong .en,.grid .cardx.xlong .en{white-space:normal;font-size:2cqw;text-wrap:balance}
+/* v9: ảnh hiện trọn khung 3:2, không cắt */
+.body.wimg{grid-template-columns:1fr 40%;align-items:stretch}
+.body.wimg>.pic{align-self:center;aspect-ratio:3/2;height:auto;width:100%}
+.body.wimg>.pic img{object-fit:cover;object-position:center}
+.cardx .pic,.grid[style*="--n:6"] .cardx .pic{aspect-ratio:3/2}
+.lay-hero .big .v{text-wrap:balance}
+.col,.lay-ex1 .col{justify-content:safe center}

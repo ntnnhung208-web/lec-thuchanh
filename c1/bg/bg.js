@@ -97,7 +97,7 @@ function render(){stage.className='stage lay-'+(D.screens[si].lay||'x');stage.in
   if(D.static){k=SC[si].steps.length}
   for(let j=0;j<k;j++)apply(SC[si].steps[j],true);if(D.static)stage.querySelectorAll('.pend,.say.cur').forEach(x=>x.classList.remove('pend','cur'));requestAnimationFrame(fit)}
 function el(id){return id?document.getElementById(id):null}
-function fit(){const c=stage.querySelector('.col');if(!c)return;c.style.zoom=1;let z=1;for(let i=0;i<12&&c.scrollHeight>c.clientHeight+2&&z>0.6;i++){z-=0.04;c.style.zoom=z}}
+function fit(){const c=stage.querySelector('.col');if(!c)return;c.style.zoom=1;let z=1;for(let i=0;i<20&&c.scrollHeight>c.clientHeight+2&&z>0.45;i++){z-=0.03;c.style.zoom=z}}
 function ring(kind,n){const r=stage.querySelector('.ring');if(!r)return;if(!kind){r.hidden=true;return}r.hidden=false;r.className='ring'+(kind==='echo'?' echo':'');r.querySelector('.lb').textContent=kind==='echo'?'BẠN NÓI LẠI':'ĐẾN LƯỢT BẠN';r.querySelector('.n').textContent=n;const lg=stage.querySelector('.logo');if(lg)lg.style.visibility='hidden'}
 function apply(st,silent){
   (st.on||[]).forEach(id=>{const e=el(id);if(e)e.classList.add('on')});
