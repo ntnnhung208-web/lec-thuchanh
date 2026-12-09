@@ -339,3 +339,18 @@ body.fs select.sel{background-color:#2A1C3E;color:#E9DDFB;border-color:#3A2A52;p
 .bub .en .ip{font-size:.62em}
 .bub .en.hid .ip{color:transparent}
 .ab .o .ip{display:none}
+/* ===== v6 ===== */
+.turn>.en:first-child{padding-right:12cqw}
+.lay-pat .pat{font-size:4.2cqw;padding:2cqw 2.4cqw}
+.lay-pat .note{font-size:2.8cqw;line-height:1.5;padding:1.4cqw 2cqw}
+.lay-pat .col{gap:2cqw}
+.chips{gap:1cqw}.chip{padding:.7cqw 1.4cqw}.chip b{font-size:3cqw}.chip small{font-size:1.8cqw}.chips .cl{font-size:2.4cqw;margin-top:.6cqw}
+.grid[style*="--n:6"]{grid-template-columns:repeat(3,1fr)}
+.grid[style*="--n:6"] .cardx .pic{aspect-ratio:16/9}
+.grid[style*="--n:6"] .cardx .en{font-size:2.3cqw}
+.grid[style*="--n:6"] .cardx .cv{font-size:1.8cqw}
+.grid[style*="--n:6"] .cardx .pic{aspect-ratio:2.4/1}
+.grid[style*="--n:6"] .cardx .en{font-size:2.6cqw}
+.grid[style*="--n:6"] .cardx .cv{font-size:2cqw}
+.grid[style*="--n:6"] .cardx .en .ip{font-size:.6em}
+.grid[style*="--n:6"]{gap:1.6cqw}
