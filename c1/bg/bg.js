@@ -18,6 +18,7 @@ const PIC=(k,cap)=>`<div class="pic">${k?`<img src="img/${k}.jpg" alt="" onerror
 
 /* ---------- build steps & DOM for each screen ---------- */
 function build(S,si){
+  const HX=x=>S.hl?x.replace(new RegExp(S.hl,'g'),m=>'<b class="key">'+m+'</b>'):x;
   const HL=t=>{let x=esc(t).replace(/^(a|the|I|I feel|feel) /,'$1\u00a0');if(S.hl)x=x.replace(new RegExp(S.hl,'g'),m=>'<b class="key">'+m+'</b>');return x};
   const steps=[];let h='';let id=0;const nid=()=>`e${si}_${id++}`;
   const els=[];const pics=[];const grid=[];
@@ -40,7 +41,7 @@ function build(S,si){
     if(t==='turn'){
       const o=b[4]||{};const kind=o.kind||'';const secs=o.t||5;
       if(typeof o.pic==='string'){pics.push({e,k:o.pic,vi:b[2],en:b[3],secs});continue}
-      const en=o.multi?o.multi.map(t=>esc(t)+IP(t)).join(''):SEN(b[3]||'')+(o.kind==='word'?'':IP(b[3]||''));
+      const en=o.multi?o.multi.map(t=>esc(t)+IP(t)).join(''):(kind==='sent'?HX(SEN(b[3]||'')):SEN(b[3]||''))+(o.kind==='word'?'':IP(b[3]||''));
       h+=`<div class="turn it ${kind}" id="${e}" data-en="${esc(o.multi?o.multi.join('|'):(b[3]||''))}"><div class="vi">${esc(b[2])}</div>${b[3]?`<div class="en hid">${en}${o.ipa?`<span class="ipa">${esc(o.ipa)}</span>`:''}</div>`:''}<div class="echo" hidden><span class="badge b-echo">BẠN NÓI LẠI</span></div></div>`;
       steps.push({on:[e],pend:e,cd:['turn',secs]});
       if(b[3])steps.push({rev:e,say:o.multi||[b[3]]});
