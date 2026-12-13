@@ -13,7 +13,17 @@ async function bytes(p){await ready;const r=await fetch(p+'.enc');if(!r.ok)throw
   return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(ab,0,12)},await keyP,new Uint8Array(ab,12))}
 const mime=p=>/\.mp3$/i.test(p)?'audio/mpeg':/\.png$/i.test(p)?'image/png':'image/jpeg';
 function url(p){p=p.split('?')[0];return cache[p]||(cache[p]=bytes(p).then(b=>URL.createObjectURL(new Blob([b],{type:mime(p)}))))}
-window.LECGATE={ready,logout};
+window.LECGATE={ready,logout,url};
+/* Audio đã mã hóa: mọi file .mp3 trong /thuc-hanh/ và /lec/ nằm dưới dạng .mp3.enc, giải mã sau khi đăng nhập */
+const ENC_RE=/^\/(thuc-hanh|lec)\/.+\.mp3$/i,OK={};
+function encPath(u){try{const x=new URL(u,location.href);if(x.origin===location.origin&&ENC_RE.test(x.pathname))return x.pathname}catch(e){}return null}
+function durl(p){return url(p).then(u=>(OK[p]=u))}
+const SD=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
+Object.defineProperty(HTMLMediaElement.prototype,'src',{configurable:true,enumerable:true,get(){return SD.get.call(this)},set(v){const p=encPath(v);this._encWant=p;
+  if(!p)return SD.set.call(this,v);if(OK[p])return SD.set.call(this,OK[p]);const el=this;el._encP=durl(p).then(u=>{if(el._encWant===p)SD.set.call(el,u)}).catch(()=>{})}});
+const PLAY=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const p=this._encWant;if(p&&!OK[p]&&this._encP){const el=this;return this._encP.then(()=>PLAY.call(el))}return PLAY.call(this)};
+const OA=window.Audio;window.Audio=function(s){const a=new OA();if(s!==undefined)a.src=s;return a};window.Audio.prototype=OA.prototype;
+ready.then(()=>{const L=(window.__ENCPRE||[]).slice();let i=0;const run=()=>{if(i<L.length){const p=L[i++];durl(p).catch(()=>{}).then(run)}};for(let k=0;k<4;k++)run()});
 const css=`#e4bg{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 30% 20%,#5b2bb5,#2d1460 70%);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#2d1460}
 #e4bg .bx{background:#fff;border-radius:26px;padding:26px 24px;width:min(420px,100%);box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
 #e4bg h2{margin:4px 0 6px;font-size:26px}#e4bg p{margin:6px 0;font-size:16px;color:#5a4a86}
