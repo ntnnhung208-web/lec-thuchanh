@@ -1,0 +1,20 @@
+:root{--p:#5b2bb5;--pd:#2d1460;--o:#ff8a3d;--g:#f4f1fb;--t:#1d1530;--m:#6b6380}
+*{box-sizing:border-box}body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--t);background:var(--g);font-size:17px}
+.top{background:radial-gradient(circle at 20% 0,#7a45d6,var(--pd) 75%);color:#fff;padding:22px 20px 26px}
+.top .in,.wrap{max-width:860px;margin:0 auto}.top h1{margin:6px 0 0;font-size:26px}.top small{opacity:.8;letter-spacing:.08em;font-weight:700;font-size:12px}
+.top .who{float:right;font-size:14px;opacity:.9}.top .who a{color:#fff}
+.wrap{padding:22px 16px 60px}.card{background:#fff;border-radius:18px;padding:22px;margin:0 0 18px;box-shadow:0 4px 18px rgba(45,20,96,.07)}
+.card h2{margin:0 0 6px;font-size:20px}.card p{margin:0 0 14px;color:var(--m);line-height:1.55}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;font:inherit;padding:13px 14px;border:2px solid #e2dcf0;border-radius:12px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 20px;cursor:pointer;background:var(--p);color:#fff;text-decoration:none}
+.btn.alt{background:#efe9fb;color:var(--p)}.btn.o{background:var(--o)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.err{color:#c0392b;font-size:14px;margin-top:8px;min-height:18px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.info div{background:var(--g);border-radius:12px;padding:10px 12px}
+.info b{display:block;font-size:12px;color:var(--m);font-weight:600}.info span{font-weight:700}
+.les{display:flex;align-items:center;gap:14px;border:2px solid #eee8f8;border-radius:14px;padding:14px 16px;margin-top:12px;flex-wrap:wrap}
+.les .n{flex:1;min-width:200px;font-weight:700}.les .n small{display:block;font-weight:500;color:var(--m)}
+.warn{background:#fff4e8;color:#9a4b00;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
+.note{font-size:13px;color:var(--m);margin-top:18px;line-height:1.6}
+@media(max-width:600px){.info{grid-template-columns:1fr 1fr}}

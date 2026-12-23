@@ -1,0 +1,41 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cổng giáo viên · LEC</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css?v=1"><script src="gv.js?v=1"></script></head><body>
+<div class="top"><div class="in"><span class="who" id="who"></span><small>LUCINA ENGLISH CLASS</small><h1>Cổng bài giảng giáo viên</h1></div></div>
+<div class="wrap">
+ <div class="card" id="cLogin" hidden>
+  <h2>Đăng nhập</h2><p>Dùng tài khoản chung của nhóm giáo viên LEC.</p>
+  <label for="em">Email giáo viên</label><input id="em" type="email" autocomplete="username" placeholder="teachers.lucinaenglish@gmail.com">
+  <div class="err" id="eErr"></div><button class="btn" id="bLogin">Vào cổng giáo viên</button>
+ </div>
+ <div id="cMain" hidden>
+  <div class="card">
+   <h2>1. Chọn lớp bạn dạy hôm nay</h2><p>Tên giáo viên, level và hình thức lớp tự điền theo danh sách lớp.</p>
+   <label for="lop">Mã lớp</label><select id="lop"><option value="">— Chọn mã lớp —</option></select>
+   <div class="info" id="info" hidden><div><b>Giáo viên</b><span id="iT"></span></div><div><b>Level</b><span id="iL"></span></div><div><b>Hình thức</b><span id="iY"></span></div><div><b>Số ca / tháng</b><span id="iP"></span></div></div>
+  </div>
+  <div class="card"><h2>2. Bài giảng</h2>
+   <p><b>Soạn bài</b>: xem toàn bộ slide kèm ghi chú và đáp án, không cần chọn lớp. <b>Dạy</b>: trình chiếu toàn màn hình cho lớp, cần chọn mã lớp.</p>
+   <div id="les"></div>
+  </div>
+ </div>
+ <p class="note">Bản thử nghiệm. Mỗi lần mở bài ở chế độ Dạy được ghi lại (mã lớp, thời gian, số slide) để khớp với records buổi học.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);let CL=[];
+function lessons(){const c=CL.find(x=>x.code===$('#lop').value);
+  $('#les').innerHTML=GV.LESSONS.map(l=>{const wrong=c&&c.level!==l.level;
+   return `<div class="les"><div class="n">${l.name}<small>${l.level}</small>${wrong?`<div class="warn">Lớp ${c.code} học ${c.level}. Bài này thuộc ${l.level} — kiểm tra lại trước khi dạy.</div>`:''}</div>
+   <a class="btn alt" href="day/?bai=${l.id}&mode=soan">📖 Soạn bài</a>
+   <a class="btn o${c?'':' off'}" ${c?`href="day/?bai=${l.id}&mode=day&lop=${encodeURIComponent(c.code)}"`:''} ${c?'':'aria-disabled="true" style="opacity:.45;pointer-events:none"'}>▶ Dạy</a></div>`}).join('')}
+async function main(){const a=GV.auth();$('#cLogin').hidden=!!a;$('#cMain').hidden=!a;
+  if(!a)return;$('#who').innerHTML=`${a.email} · <a href="#" id="out">Đăng xuất</a>`;$('#out').onclick=e=>{e.preventDefault();GV.logout();location.reload()};
+  CL=await GV.classes();$('#lop').innerHTML='<option value="">— Chọn mã lớp —</option>'+CL.map(c=>`<option>${c.code}</option>`).join('');
+  const last=GV.ls.get('gvLastClass');if(last&&CL.some(c=>c.code===last))$('#lop').value=last;pick()}
+function pick(){const c=CL.find(x=>x.code===$('#lop').value);$('#info').hidden=!c;
+  if(c){$('#iT').textContent=c.teacher;$('#iL').textContent=c.level;$('#iY').textContent=c.type;$('#iP').textContent=c.perMonth;GV.ls.set('gvLastClass',c.code)}lessons()}
+$('#lop').onchange=pick;
+$('#bLogin').onclick=()=>{if(GV.login($('#em').value))main();else $('#eErr').textContent='Email này không phải tài khoản giáo viên LEC.'};
+$('#em').onkeydown=e=>{if(e.key==='Enter')$('#bLogin').click()};
+main();
+</script></body></html>

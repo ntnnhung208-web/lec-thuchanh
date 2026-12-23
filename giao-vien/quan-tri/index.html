@@ -1,0 +1,82 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theo dõi bài giảng giáo viên · LEC</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css?v=1"><script src="../gv.js?v=1"></script>
+<style>
+.wrap{max-width:1180px}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sum div{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 18px rgba(45,20,96,.07)}.sum b{display:block;font-size:30px;color:var(--pd)}.sum span{font-size:14px;color:var(--m)}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th{text-align:left;font-size:12px;letter-spacing:.04em;color:var(--m);padding:10px 8px;border-bottom:2px solid #eee8f8;white-space:nowrap}
+.tb td{padding:12px 8px;border-bottom:1px solid #f1ecfa}.tb tr.cls{cursor:pointer}.tb tr.cls:hover{background:#faf8fe}.num{text-align:center;font-weight:700}
+.st{display:inline-block;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px;white-space:nowrap}.g{background:#e5f8ec;color:#1d6b3c}.y{background:#fff4d6;color:#8a6100}.r{background:#fdeaea;color:#a8231c}
+.det td{background:#faf8fe;padding:0 8px 14px}.det table{width:100%;font-size:14px;border-collapse:collapse}.det th,.det td td{padding:6px 8px;text-align:left;border-bottom:1px solid #eee8f8;background:none}
+.why{font-size:13px;color:var(--m);margin-top:3px}.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px}.tag.f{background:#efe9fb;color:var(--p)}.tag.q{background:#f1f1f1;color:#777}.tag.x{background:#fdeaea;color:#a8231c}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.ctl select{width:auto}.demo{background:#fff4e8;color:#8a4500;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.scroll{overflow-x:auto}.leg{font-size:13px;color:var(--m);line-height:1.7;margin-top:12px}
+@media(max-width:700px){.sum{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="top"><div class="in" style="max-width:1180px"><small>LEC · QUẢN TRỊ</small><h1>Theo dõi bài giảng giáo viên</h1></div></div>
+<div class="wrap">
+ <div class="demo" id="demo"></div>
+ <div class="ctl"><label style="margin:0">Tháng</label><select id="mon"></select><span id="src" style="font-size:14px;color:var(--m)"></span></div>
+ <div class="sum" id="sum"></div>
+ <div class="card scroll"><table class="tb"><thead><tr><th>Lớp</th><th>Giáo viên</th><th>Level</th><th>Hình thức</th><th class="num">Ca theo lịch</th><th class="num">Records</th><th class="num">Buổi dạy đầy đủ</th><th class="num">Không khớp records</th><th class="num">Mở sai level</th><th class="num">Mở xem nhanh</th><th>Đánh giá</th></tr></thead><tbody id="tb"></tbody></table>
+ <div class="leg"><b>Buổi dạy đầy đủ</b> = chế độ Dạy, mở ≥45 phút và đi qua ≥80% slide. <b>Không khớp</b> = buổi dạy đầy đủ không có record nào của lớp đó trong ±30 phút. Lượt Soạn bài không bao giờ bị tính đỏ.<br>
+ 🟢 chênh records ≤2 · 🟡 chênh 3–5, hoặc có lượt mở sai level, hoặc >2 buổi không khớp · 🔴 chênh &gt;5 buổi. Bấm vào một lớp để xem từng lượt.</div></div>
+ <div class="card" id="devc"><h2>Thiết bị dùng cho nhiều giáo viên</h2><div id="dev"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=d=>new Date(d).toLocaleString('vi-VN',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+/* ---------- dữ liệu mẫu tháng 12/2026 ---------- */
+function demo(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const logs=[],recs=[];const D=(day,h,m)=>new Date(Date.UTC(2026,11,day,h-7,m)).toISOString();
+ const sched={'DE1-2601':[[1,19],[3,19],[8,19],[10,19],[15,19],[17,19],[22,19],[24,19]],'DE1-2602':[[2,20],[4,20],[9,20],[11,20],[16,20],[18,20],[21,20],[23,20]],
+  'BE2-2603':[[5,9],[12,9],[19,9],[26,9]],'DE2-2604':[[1,20],[3,20],[8,20],[10,20],[15,20],[17,20],[22,20],[24,20]],'BE1-2605':[[2,19],[4,19],[9,19],[11,19],[16,19],[18,19],[23,19]]};
+ const dev={'DE1-2601':'dev-ha','DE1-2602':'dev-minh','BE2-2603':'dev-lan','DE2-2604':'dev-thu','BE1-2605':'dev-nam'};
+ const C=Object.fromEntries(GV.DEMO_CLASSES.map(c=>[c.code,c]));let n=0;
+ const add=(code,start,min,cover,lv,device)=>{const c=C[code];logs.push({sid:'d'+(n++),mode:'day',lop:code,teacher:c.teacher,classLevel:c.level,type:c.type,lesson:'demo',lessonLevel:lv||c.level,start,activeSec:Math.round(min*60),seen:Math.round(24*cover),total:24,device:device||dev[code]})};
+ for(const[code,ss]of Object.entries(sched))ss.forEach(([d,h])=>{recs.push({lop:code,start:D(d,h,0),min:88+Math.round(rnd()*6)});add(code,D(d,h,Math.round(rnd()*8)),80+rnd()*12,0.92+rnd()*.08)});
+ // Thầy Minh: 17 buổi mở đầy đủ ngoài giờ lớp, phần lớn từ một máy khác
+ for(let k=0;k<17;k++)add('DE1-2602',D(1+k%23+1,k%2?9:14,10),70+rnd()*20,0.95,null,k%3?'dev-x7':'dev-minh');
+ // Cô Lan 1-1: dạy bù 1 buổi + vài lần mở nhanh
+ add('BE2-2603',D(27,10,0),75,0.9);add('BE2-2603',D(14,22,5),4,0.2);add('BE2-2603',D(21,22,30),6,0.3);
+ // Cô Thu: 2 lần mở bài BE3 ở chế độ Dạy
+ add('DE2-2604',D(13,21,0),52,0.85,'BE3');add('DE2-2604',D(20,21,0),55,0.9,'BE3');
+ // Thầy Nam: 2 buổi không có record
+ add('BE1-2605',D(25,19,0),85,0.95);add('BE1-2605',D(30,19,0),85,0.95);
+ // máy dev-x7 cũng mở lớp của Cô Hà
+ add('DE1-2601',D(29,15,0),60,0.9,null,'dev-x7');
+ for(let k=0;k<14;k++)logs.push({sid:'s'+k,mode:'soan',lesson:'demo',start:D(1+k*2,15,0),activeSec:600+Math.round(rnd()*1500),seen:20,total:24,device:Object.values(dev)[k%5]});
+ const now=new Date().toISOString(),past=x=>x.start<=now;
+ return {classes:GV.DEMO_CLASSES,logs:logs.filter(past),records:recs.filter(past)}}
+function local(){return Object.values(GV.ls.get('gvLog',{})).map(l=>Object.assign({},l,{local:1}))}
+/* ---------- tính toán ---------- */
+const full=l=>l.mode==='day'&&l.activeSec>=GV.FULL_MIN*60&&l.total&&l.seen/l.total>=GV.FULL_COVER;
+function render(data,mon){const inM=x=>String(x.start).slice(0,7)===mon;
+ const logs=data.logs.filter(inM),recs=data.records.filter(inM);let red=0,tf=0,tr=0;
+ const rows=data.classes.map(c=>{const L=logs.filter(l=>l.mode==='day'&&l.lop===c.code).sort((a,b)=>a.start<b.start?-1:1),R=recs.filter(r=>r.lop===c.code);
+  L.forEach(l=>{l.full=full(l);l.wrong=l.lessonLevel!==c.level;const t=+new Date(l.start);l.rec=R.find(r=>Math.abs(+new Date(r.start)-t)<=30*60e3)});
+  const F=L.filter(l=>l.full),un=F.filter(l=>!l.rec).length,wr=L.filter(l=>l.wrong).length,ex=F.length-R.length;
+  const st=ex>5?'r':(ex>2||wr>0||un>2)?'y':'g';if(st==='r')red++;tf+=F.length;tr+=R.length;
+  const why=[ex>0?`dư ${ex} buổi so với records`:ex<0?`ít hơn records ${-ex} buổi`:'',un?`${un} buổi không khớp`:'',wr?`${wr} lượt mở sai level`:''].filter(Boolean).join(' · ');
+  return {c,L,R,F,un,wr,st,why}});
+ const soan=logs.filter(l=>l.mode==='soan').length;
+ $('#sum').innerHTML=`<div><b>${tr}</b><span>Records buổi học</span></div><div><b>${tf}</b><span>Buổi dạy đầy đủ</span></div><div><b>${soan}</b><span>Lượt soạn bài (không tính lỗi)</span></div><div><b style="color:${red?'#a8231c':'#1d6b3c'}">${red}</b><span>Lớp cần xem lại</span></div>`;
+ const lab={g:'🟢 Bình thường',y:'🟡 Cần để ý',r:'🔴 Bất thường'};
+ $('#tb').innerHTML=rows.map((x,i)=>`<tr class="cls" data-i="${i}"><td><b>${esc(x.c.code)}</b></td><td>${esc(x.c.teacher)}</td><td>${esc(x.c.level)}</td><td>${esc(x.c.type)}</td><td class="num">${x.c.perMonth}</td><td class="num">${x.R.length}</td><td class="num">${x.F.length}</td><td class="num">${x.un||'–'}</td><td class="num">${x.wr||'–'}</td><td class="num">${x.L.length-x.F.length||'–'}</td>
+  <td><span class="st ${x.st}">${lab[x.st]}</span><div class="why">${esc(x.why)}</div></td></tr>
+  <tr class="det" id="d${i}" hidden><td colspan="11"><table><tr><th>Thời gian mở</th><th>Phút mở</th><th>Slide</th><th>Bài</th><th>Loại</th><th>Record khớp</th><th>Thiết bị</th></tr>${x.L.map(l=>`<tr><td>${fmt(l.start)}${l.local?' <small>(máy này)</small>':''}</td><td>${Math.round(l.activeSec/60)}</td><td>${l.seen}/${l.total}</td><td>${esc(l.lessonLevel)}${l.wrong?' <span class="tag x">sai level</span>':''}</td><td>${l.full?'<span class="tag f">Đầy đủ</span>':'<span class="tag q">Xem nhanh</span>'}</td><td>${l.rec?fmt(l.rec.start):l.full?'<span class="tag x">không có</span>':'–'}</td><td>${esc(String(l.device).slice(0,8))}</td></tr>`).join('')||'<tr><td colspan="7">Chưa có lượt mở nào.</td></tr>'}</table></td></tr>`).join('');
+ document.querySelectorAll('tr.cls').forEach(r=>r.onclick=()=>{const d=$('#d'+r.dataset.i);d.hidden=!d.hidden});
+ const dv={};logs.filter(l=>l.mode==='day').forEach(l=>{(dv[l.device]=dv[l.device]||new Set()).add(l.teacher)});
+ const multi=Object.entries(dv).filter(([k,s])=>s.size>1);
+ $('#dev').innerHTML=multi.length?multi.map(([k,s])=>`<p>Máy <b>${esc(k.slice(0,8))}</b> mở bài cho lớp của: ${[...s].map(esc).join(', ')}</p>`).join('')+'<p class="why">Có thể là máy chung ở trung tâm. Nếu không phải, nên hỏi lại.</p>':'<p>Không có.</p>'}
+/* ---------- tải dữ liệu ---------- */
+async function load(){let data,mon;
+ if(GV.API){const key=GV.ls.get('gvAdminKey')||prompt('Mã quản trị');if(!key)return;
+  try{const r=await fetch(GV.API+'?action=report&key='+encodeURIComponent(key));data=await r.json();if(!data.ok)throw 0;GV.ls.set('gvAdminKey',key);$('#src').textContent='Dữ liệu thật từ Google Sheet';$('#demo').hidden=true}
+  catch(e){localStorage.removeItem('gvAdminKey');alert('Sai mã hoặc chưa kết nối được máy chủ.');return}}
+ else{data=demo();data.logs=data.logs.concat(local());$('#demo').innerHTML='Bản thử: các lớp và số liệu tháng 12/2026 là <b>dữ liệu mẫu</b>. Các lượt chị tự mở thử ở cổng giáo viên trên máy này cũng được cộng vào (ghi "máy này"). Khi nối máy chủ, trang sẽ đọc nhật ký thật của mọi giáo viên.'}
+ const ms=[...new Set(data.logs.concat(data.records).map(x=>String(x.start).slice(0,7)))].sort().reverse();
+ $('#mon').innerHTML=ms.map(m=>`<option value="${m}">${m.slice(5)}/${m.slice(0,4)}</option>`).join('');mon=ms.includes('2026-12')&&!GV.API?'2026-12':ms[0];$('#mon').value=mon;
+ $('#mon').onchange=()=>render(data,$('#mon').value);render(data,mon)}
+load();
+</script></body></html>

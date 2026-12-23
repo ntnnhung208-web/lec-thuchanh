@@ -1,0 +1,91 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài giảng · LEC</title><meta name="robots" content="noindex"><script src="../gv.js?v=1"></script>
+<style>
+:root{--p:#5b2bb5;--pd:#2d1460;--o:#ff8a3d;--t:#1d1530;--m:#6b6380}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#18102b;color:var(--t)}
+.bar{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#120a22;color:#fff;z-index:5;font-size:15px}
+.bar .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .tt b{color:var(--o)}
+.bar a,.bar button{font:inherit;font-weight:700;color:#fff;background:#2c1f48;border:0;border-radius:10px;padding:8px 13px;cursor:pointer;text-decoration:none}
+.bar .fs{background:var(--o)}
+.stage{position:fixed;top:52px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+:fullscreen .stage,.isfs .stage{top:0}.isfs .bar{display:none}
+.frame{width:1280px;height:720px;transform-origin:center;position:relative;flex:none}
+.sl{position:absolute;inset:0;background:#fff;border-radius:10px;overflow:hidden;padding:56px 76px;display:flex;flex-direction:column}
+.sl .eb{font-size:20px;font-weight:800;letter-spacing:.12em;color:var(--o)}.sl h1{font-size:50px;line-height:1.15;margin:10px 0 26px;color:var(--pd)}
+.sl.cover{background:radial-gradient(circle at 25% 15%,#7a45d6,var(--pd) 75%);color:#fff;justify-content:center;align-items:flex-start}
+.sl.cover h1{color:#fff;font-size:84px;margin:0}.sl.cover .vi{font-size:36px;opacity:.85;margin-top:14px}.sl.cover .lv{font-size:22px;font-weight:700;letter-spacing:.1em;color:var(--o);margin-bottom:18px}
+ul.b{margin:0;padding:0;list-style:none}ul.b li{font-size:32px;line-height:1.4;padding:14px 0 14px 48px;position:relative;border-bottom:2px solid #f1ecfa}
+ul.b li:before{content:'';position:absolute;left:8px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--o)}
+.vg{display:grid;gap:12px}.vg div{display:flex;align-items:baseline;gap:24px;background:#f6f2fd;border-radius:14px;padding:16px 26px}
+.vg .en{font-size:34px;font-weight:700;color:var(--pd);flex:1}.vg .vi{font-size:26px;color:var(--m)}
+.pat{background:#f6f2fd;border-radius:18px;padding:26px 30px;font-size:44px;font-weight:800;color:var(--pd)}.pat small{display:block;font-size:28px;font-weight:500;color:var(--m);margin-top:8px}
+.ex{font-size:34px;margin-top:26px}.ex:before{content:'Ví dụ: ';color:var(--o);font-weight:700}
+.q{margin-bottom:18px}.q .qt{font-size:30px;font-weight:700;margin-bottom:8px}.opts{display:flex;gap:12px}
+.op{font:inherit;font-size:26px;padding:10px 22px;border-radius:12px;border:2px solid #e2dcf0;background:#fff;cursor:pointer}
+.op.ok,.ans .op.c{background:#e5f8ec;border-color:#2e9e5b;color:#1d6b3c}.op.no{background:#fdeaea;border-color:#d9534f}
+.fx{display:grid;gap:18px}.fx div{font-size:34px;border-radius:14px;padding:18px 26px;background:#fdeaea;cursor:pointer}
+.fx div b{display:none;color:#1d6b3c}.fx div.r b,.ans .fx div b{display:block;margin-top:8px}.fx s{color:#c0392b}
+.dl{display:grid;gap:12px}.dl div{font-size:28px;line-height:1.35}.dl .r{font-weight:800;color:var(--o);margin-right:12px}.dl i{display:block;font-style:normal;font-size:22px;color:var(--m)}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pr>div{background:#f6f2fd;border-radius:16px;padding:22px}.pr h3{font-size:56px;margin:0;color:var(--pd)}.pr p{font-size:24px;margin:8px 0}.pr em{font-style:normal;font-size:28px;font-weight:700;display:block}
+.tip{margin-top:20px;font-size:24px;background:#fff4e8;border-radius:12px;padding:14px 20px;color:#8a4500}
+.abe .qq{font-size:36px;font-weight:700;margin-bottom:18px}.abe div.p{font-size:30px;padding:12px 0;border-bottom:2px solid #f1ecfa}.abe .p b{display:inline-block;width:150px;color:var(--o)}
+.rx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rx div{background:#f6f2fd;border-radius:14px;padding:14px 20px;cursor:pointer;font-size:24px}.rx b{display:block;color:var(--pd);font-size:26px;visibility:hidden}.rx div.r b,.ans .rx b{visibility:visible}
+.wm{position:absolute;left:18px;bottom:12px;font-size:15px;color:rgba(120,100,160,.55);font-weight:700;letter-spacing:.04em;pointer-events:none}
+.cover .wm{color:rgba(255,255,255,.45)}
+.nav{position:fixed;bottom:14px;right:16px;display:flex;gap:8px;z-index:6;align-items:center;color:#fff;font-weight:700}
+.nav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+/* chế độ soạn bài */
+body.soan{background:#f4f1fb;overflow:auto}.soan .stage,.soan .nav{display:none}
+.list{max-width:1180px;margin:0 auto;padding:72px 16px 60px}.banner{background:#fff4e8;color:#8a4500;border-radius:14px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:20px;align-items:start}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 3px 14px rgba(45,20,96,.12)}
+.thumb .frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.nt{background:#fff;border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.6;box-shadow:0 3px 14px rgba(45,20,96,.06)}.nt b{color:var(--p);display:block;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><a href="../">←</a><div class="tt" id="tt"></div><span id="cnt"></span><button class="fs" id="fs" hidden>⛶ Toàn màn hình</button></div>
+<div class="stage" id="stage"><div class="frame" id="frame"></div></div>
+<div class="nav" id="nav"><button id="pv">‹</button><button id="nx">›</button></div>
+<div class="list" id="list" hidden></div>
+<script>
+const P=new URLSearchParams(location.search),mode=P.get('mode')==='day'?'day':'soan',bai=(P.get('bai')||'').replace(/[^a-z0-9]/g,'');
+if(!GV.auth())location.replace('../');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function slideHTML(s,i,L,wm){let b='';const it=s.items||[];
+ if(s.k==='cover')return `<div class="sl cover"><div class="lv">LEC · ${esc(L.track.toUpperCase())} · ${esc(L.lv.toUpperCase())} · UNIT ${L.unit}</div><h1>${esc(s.t)}</h1><div class="vi">${esc(s.vi||'')}</div>${wm}</div>`;
+ if(s.k==='bullets')b=`<ul class="b">${it.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ else if(s.k==='vocab')b=`<div class="vg">${it.map(([e,v])=>`<div><span class="en">${esc(e)}</span><span class="vi">${esc(v)}</span></div>`).join('')}</div>`;
+ else if(s.k==='pattern')return `<div class="sl"><div class="eb">${esc(s.eb)}</div><h1 style="font-size:34px;color:#6b6380">Mẫu câu</h1><div class="pat">${esc(s.t)}<small>${esc(s.vi)}</small></div>${it.map(x=>`<div class="ex">${esc(x)}</div>`).join('')}${wm}</div>`;
+ else if(s.k==='quiz')b=it.map(([q,o,a])=>`<div class="q"><div class="qt">${esc(q)}</div><div class="opts">${o.map((x,j)=>`<button class="op${j===a?' c':''}" data-c="${j===a?1:0}">${esc(x)}</button>`).join('')}</div></div>`).join('');
+ else if(s.k==='fix')b=`<div class="fx">${it.map(([w,r])=>`<div><s>${esc(w)}</s><b>✓ ${esc(r)}</b></div>`).join('')}</div>`;
+ else if(s.k==='dialogue')b=`<div class="dl">${it.map(([r,e,v])=>`<div><span class="r">${esc(r)}:</span>${esc(e)}<i>${esc(v)}</i></div>`).join('')}</div>`;
+ else if(s.k==='pron')b=`<div class="pr">${it.map(([sym,how,ex])=>`<div><h3>${esc(sym)}</h3><p>${esc(how)}</p>${ex.map(x=>`<em>${esc(x)}</em>`).join('')}</div>`).join('')}</div><div class="tip">💡 ${esc(s.tip)}</div>`;
+ else if(s.k==='abe')b=`<div class="abe"><div class="qq">❓ ${esc(s.q)}</div>${it.map((x,j)=>`<div class="p"><b>${['Answer','Backup','Example'][j]}</b>${esc(x)}</div>`).join('')}</div>`;
+ else if(s.k==='reflex')b=`<div class="rx">${it.map(([v,e])=>`<div>${esc(v)}<b>${esc(e)}</b></div>`).join('')}</div>`;
+ return `<div class="sl"><div class="eb">${esc(s.eb||'')}</div><h1>${esc(s.t)}</h1>${b}${wm}</div>`}
+function interact(root){root.querySelectorAll('.op').forEach(o=>o.onclick=()=>{o.classList.add(o.dataset.c==1?'ok':'no');if(o.dataset.c!=1)o.parentNode.querySelector('[data-c="1"]').classList.add('ok')});
+ root.querySelectorAll('.fx div,.rx div').forEach(d=>d.onclick=()=>d.classList.toggle('r'))}
+const sc=document.createElement('script');sc.src='../bai/'+bai+'.js?v=1';sc.onload=start;sc.onerror=()=>document.body.innerHTML='<p style="color:#fff;padding:30px">Không tìm thấy bài.</p>';document.head.appendChild(sc);
+async function start(){const L=window.LESSON,S=L.slides,N=S.length;
+ if(mode==='soan'){document.body.classList.add('soan');document.getElementById('list').hidden=false;
+  document.getElementById('tt').innerHTML=`<b>Soạn bài</b> · ${esc(L.title)} · ${esc(L.level)}`;
+  const tr=GV.session({mode:'soan',lesson:L.id,lessonLevel:L.level});
+  document.getElementById('list').innerHTML=`<div class="banner">📖 Bản soạn bài: đủ slide, ghi chú giảng dạy và đáp án. Khi lên lớp, chọn mã lớp ở trang chính rồi bấm <b>▶ Dạy</b> để trình chiếu.</div>`+
+   S.map((s,i)=>`<div class="row"><div class="thumb ans"><div class="frame">${slideHTML(s,i,L,'')}</div></div><div class="nt"><b>SLIDE ${i+1} · GHI CHÚ</b>${esc(s.note||'')}</div></div>`).join('');
+  const fit=()=>document.querySelectorAll('.thumb').forEach(t=>t.firstChild.style.transform=`scale(${t.clientWidth/1280})`);fit();addEventListener('resize',fit);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tr.slide([...document.querySelectorAll('.row')].indexOf(e.target.parentNode),N)}),{threshold:.6});
+  document.querySelectorAll('.thumb').forEach(t=>io.observe(t));return}
+ const lop=P.get('lop'),C=(await GV.classes()).find(c=>c.code===lop);if(!C){location.replace('../');return}
+ document.getElementById('tt').innerHTML=`<b>${esc(C.code)}</b> · ${esc(C.teacher)} · ${esc(L.title)}`;document.getElementById('fs').hidden=false;
+ const tr=GV.session({mode:'day',lop:C.code,teacher:C.teacher,classLevel:C.level,type:C.type,lesson:L.id,lessonLevel:L.level});
+ const wm=`<div class="wm">LEC · ${esc(C.code)} · ${esc(C.teacher)}</div>`;let i=0;const F=document.getElementById('frame');
+ function show(){F.innerHTML=slideHTML(S[i],i,L,wm);interact(F);document.getElementById('cnt').textContent=(i+1)+' / '+N;tr.slide(i,N)}
+ function fit(){const st=document.getElementById('stage');F.style.transform=`scale(${Math.min(st.clientWidth/1280,st.clientHeight/720)*.98})`}
+ const go=d=>{i=Math.max(0,Math.min(N-1,i+d));show()};
+ document.getElementById('pv').onclick=()=>go(-1);document.getElementById('nx').onclick=()=>go(1);
+ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key))go(-1)});
+ document.getElementById('fs').onclick=()=>{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)};
+ const fsc=()=>{document.body.classList.toggle('isfs',!!(document.fullscreenElement||document.webkitFullscreenElement));setTimeout(fit,50)};
+ document.addEventListener('fullscreenchange',fsc);document.addEventListener('webkitfullscreenchange',fsc);
+ addEventListener('resize',fit);fit();show()}
+</script></body></html>
